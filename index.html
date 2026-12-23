@@ -3389,6 +3389,7 @@
       #view-teacher:not([data-ustadh-step="attendance"]) #residential-campus-controls,
       #view-teacher:not([data-ustadh-step="attendance"]) #online-academy-controls,
       #view-teacher:not([data-ustadh-step="attendance"]) #u-step-attendance-group,
+      #view-teacher:not([data-ustadh-step="attendance"]) #u-step-transit-card,
       #view-teacher:not([data-ustadh-step="attendance"]) #u-step-nav-attendance {
         display: none !important;
       }
@@ -4065,42 +4066,6 @@
                     </button>
                   </div>
                 </div>
-
-                <!-- 2. Transit & Pickup Tracking -->
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; align-items:end; margin-bottom:0.85rem;">
-                  <div>
-                    <label for="commute-mode">Commute / Pickup Mode (യാത്രാ രീതി)</label>
-                    <select id="commute-mode">
-                      <option value="Parent Pickup">Parent Pickup (രക്ഷിതാവ് നേരിട്ട്)</option>
-                      <option value="Madrasa Van / Campus Bus">Madrasa Bus / Van (മദ്രസ ബസ് / വാൻ)</option>
-                      <option value="Shared Auto / Van">Shared Auto / Van (ഓട്ടോ / വാൻ)</option>
-                      <option value="Self / Walking">Self / Walking (നടന്ന് / സൈക്കിൾ)</option>
-                      <option value="Public Transport">Public Transport (ബസ്)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="departure-time-input">Campus Departure Timestamp</label>
-                    <input
-                      type="text"
-                      id="departure-time-input"
-                      placeholder="e.g. 9:35 AM (Not departed yet)"
-                    />
-                  </div>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem;">
-                  <span style="font-size:0.75rem; color:#92400e;">
-                    1-Tap Campus Handover logs real-time departure status to the Parent Portal:
-                  </span>
-                  <button
-                    type="button"
-                    class="btn-departure"
-                    id="btn-mark-departed"
-                    onclick="handleOneTapDeparture()"
-                    title="Stamp current departure time and sync to Parent Portal"
-                  >
-                    🚐 Mark Departed / Handed Over to Parent
-                  </button>
-                </div>
               </div>
 
               <!-- 3. School & Exam Balance Mode -->
@@ -4364,6 +4329,72 @@
                   onclick="setAttendance('Absent')"
                 >
                   ✗ Absent
+                </button>
+              </div>
+            </div>
+
+            <!-- Day Madrasa Departure & Pickup Controls (Directly below attendance buttons, above Next: Hifz) -->
+            <div id="u-step-transit-card" style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px; margin-bottom:0.85rem; overflow:visible;">
+              <div style="font-size:0.8rem; font-weight:800; color:#92400e; margin-bottom:9px;" id="lbl-transit-card-title">
+                🚌 യാത്ര &amp; പുറപ്പെടൽ വിവരങ്ങൾ
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; align-items:end; margin-bottom:10px;">
+                <div>
+                  <label for="departure-time-input" style="font-size:0.76rem; font-weight:700; color:#78350f; margin-bottom:4px; display:block;">ക്യാമ്പസിൽ നിന്ന് പുറപ്പെട്ട സമയം</label>
+                  <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                    <input
+                      type="text"
+                      id="departure-time-input"
+                      placeholder="e.g. 9:35 AM"
+                      style="flex:1 1 auto; min-width:0; padding:8px 10px; font-size:0.84rem; background:#ffffff;"
+                      oninput="syncTransitDraftToPreview()"
+                    />
+                    <input
+                      type="time"
+                      id="departure-time-picker"
+                      aria-label="Pick departure time"
+                      title="സമയം തിരഞ്ഞെടുക്കുക"
+                      onchange="applyDepartureTimePicker(this.value)"
+                      style="flex:0 0 36px; width:36px; height:38px; padding:0 4px; border:1px solid #fde68a; border-radius:8px; background:#ffffff; cursor:pointer; color:transparent;"
+                    />
+                    <button
+                      type="button"
+                      id="btn-departure-now"
+                      onclick="stampDepartureTimeNow()"
+                      style="flex:0 0 auto; height:38px; padding:0 10px; border-radius:8px; border:1px solid #f59e0b; background:#fef3c7; color:#92400e; font-size:0.74rem; font-weight:800; cursor:pointer; white-space:nowrap;"
+                      title="Set current time"
+                    >
+                      ⏱️ ഇപ്പോൾ
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label for="commute-mode" style="font-size:0.76rem; font-weight:700; color:#78350f; margin-bottom:4px; display:block;">യാത്രാ രീതി / പിക്കപ്പ്</label>
+                  <select id="commute-mode" onchange="syncTransitDraftToPreview()" style="width:100%; padding:8px 10px; font-size:0.84rem; background:#ffffff;">
+                    <option value="Parent Pickup">Parent Pickup (രക്ഷിതാവ് നേരിട്ട്)</option>
+                    <option value="School Bus">School Bus (സ്കൂൾ ബസ്)</option>
+                    <option value="Madrasa Van / Campus Bus">Madrasa Bus / Van (മദ്രസ ബസ് / വാൻ)</option>
+                    <option value="Own Vehicle">Own Vehicle (സ്വന്തം വാഹനം)</option>
+                    <option value="Shared Auto / Van">Shared Auto / Van (ഓട്ടോ / വാൻ)</option>
+                    <option value="Self / Walking">Self / Walking (നടന്ന് / സൈക്കിൾ)</option>
+                    <option value="Public Transport">Public Transport (ബസ്)</option>
+                    <option value="Other">Other (മറ്റുള്ളവ)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span style="font-size:0.73rem; color:#92400e;">
+                  കുട്ടി ക്യാമ്പസിൽ നിന്ന് പുറപ്പെട്ട സമയം ഒറ്റ ക്ലിക്കിൽ രക്ഷിതാവിനെ അറിയിക്കാം:
+                </span>
+                <button
+                  type="button"
+                  class="btn-departure"
+                  id="btn-mark-departed"
+                  onclick="handleOneTapDeparture()"
+                  title="Stamp current departure time and sync to Parent Portal"
+                  style="width:100%; max-width:100%; white-space:normal; text-align:center;"
+                >
+                  🚐 പുറപ്പെട്ടു / രക്ഷിതാവിന് കൈമാറി
                 </button>
               </div>
             </div>
@@ -16214,6 +16245,15 @@
         teacherView.setAttribute("data-ustadh-step", activeUstadhBottomStep || "attendance");
       }
 
+      const transitCard = document.getElementById("u-step-transit-card");
+      if (transitCard) {
+        const showTransit =
+          typeof campusMode === "undefined" ||
+          campusMode === "day" ||
+          (typeof isDemoSandbox !== "undefined" && isDemoSandbox && campusMode === "day");
+        transitCard.classList.toggle("hidden", !showTransit);
+      }
+
       if (!ustadhBottomNavListenersAttached) {
         ustadhBottomNavListenersAttached = true;
         ["sabaq-target", "sabqi-target", "manzil-target", "home-revision-target"].forEach((id) => {
@@ -16223,6 +16263,10 @@
             inp.addEventListener("change", syncUstadhBottomNavBadges);
           }
         });
+        const studentSel = document.getElementById("t-student-select");
+        if (studentSel) {
+          studentSel.addEventListener("change", hydrateTransitInputsFromActiveStudent);
+        }
         if (teacherView) {
           teacherView.addEventListener("click", (ev) => {
             if (ev.target && ev.target.closest(".portion-chip, .att-btn")) {
@@ -16269,8 +16313,14 @@
         "u-step-btn-to-homework": isEn ? "Next: Home & Akhlaq →" : "അടുത്തത്: ഹോം & അഖ്‌ലാഖ് →",
         "u-step-btn-hw-back": isEn ? "← Back" : "← മുൻപത്തേത്",
         "u-step-btn-to-preview": isEn ? "Next: Preview →" : "അടുത്തത്: പ്രിവ്യൂ →",
-        "u-step-btn-preview-back": isEn ? "← Back" : "← മുൻപത്തേത്"
+        "u-step-btn-preview-back": isEn ? "← Back" : "← മുൻപത്തേത്",
+        "btn-departure-now": isEn ? "⏱️ Now" : "⏱️ ഇപ്പോൾ",
+        "lbl-transit-card-title": isEn ? "🚌 Departure & Pickup Details" : "🚌 യാത്ര & പുറപ്പെടൽ വിവരങ്ങൾ"
       };
+      const depLbl = document.querySelector('label[for="departure-time-input"]');
+      if (depLbl) depLbl.innerText = isEn ? "Campus Departure Time" : "ക്യാമ്പസിൽ നിന്ന് പുറപ്പെട്ട സമയം";
+      const comLbl = document.querySelector('label[for="commute-mode"]');
+      if (comLbl) comLbl.innerText = isEn ? "Travel / Pickup Mode" : "യാത്രാ രീതി / പിക്കപ്പ്";
       Object.keys(labels).forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.innerText = labels[id];
@@ -16320,6 +16370,87 @@
         hwBadge.classList.toggle("is-zero", missingHw <= 0);
       }
     }
+
+    function hydrateTransitInputsFromActiveStudent() {
+      const sel = document.getElementById("t-student-select");
+      const activeStudentId = sel ? sel.value : "STD-101";
+      const targetLog = Array.isArray(globalLogs)
+        ? globalLogs.find((l) => l.studentId === activeStudentId)
+        : null;
+      const depInput = document.getElementById("departure-time-input");
+      const comSel = document.getElementById("commute-mode");
+      if (depInput && targetLog && typeof targetLog.departureTime === "string") {
+        depInput.value = targetLog.departureTime;
+      }
+      if (comSel && targetLog && targetLog.commuteMode) {
+        const hasOpt = Array.from(comSel.options).some((o) => o.value === targetLog.commuteMode);
+        if (hasOpt) comSel.value = targetLog.commuteMode;
+      }
+    }
+
+    window.applyDepartureTimePicker = function(hhmm) {
+      if (!hhmm || hhmm.indexOf(":") === -1) return;
+      const parts = hhmm.split(":");
+      const h24 = parseInt(parts[0], 10);
+      const mins = parts[1];
+      if (Number.isNaN(h24)) return;
+      const ampm = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 || 12;
+      const formatted = h12 + ":" + mins + " " + ampm;
+      const depInput = document.getElementById("departure-time-input");
+      if (depInput) {
+        depInput.value = formatted;
+      }
+      syncTransitDraftToPreview();
+    };
+
+    window.stampDepartureTimeNow = function() {
+      const now = new Date();
+      const formatted = now.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      });
+      const depInput = document.getElementById("departure-time-input");
+      if (depInput) depInput.value = formatted;
+      const picker = document.getElementById("departure-time-picker");
+      if (picker) {
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        picker.value = hh + ":" + mm;
+      }
+      syncTransitDraftToPreview();
+    };
+
+    window.syncTransitDraftToPreview = function() {
+      const sel = document.getElementById("t-student-select");
+      const activeStudentId = sel ? sel.value : "STD-101";
+      const depInput = document.getElementById("departure-time-input");
+      const comSel = document.getElementById("commute-mode");
+      const depVal = depInput ? String(depInput.value || "").trim() : "";
+      const comVal = comSel ? String(comSel.value || "Parent Pickup").trim() : "Parent Pickup";
+
+      const targetLog = Array.isArray(globalLogs)
+        ? globalLogs.find((l) => l.studentId === activeStudentId)
+        : null;
+      if (targetLog) {
+        targetLog.departureTime = depVal;
+        targetLog.commuteMode = comVal;
+        if (typeof localLogOverrides === "object" && localLogOverrides) {
+          localLogOverrides[targetLog.id] = {
+            ...(localLogOverrides[targetLog.id] || {}),
+            departureTime: depVal,
+            commuteMode: comVal
+          };
+        }
+        if (typeof renderSelectedStudentSnapshot === "function") {
+          renderSelectedStudentSnapshot();
+        }
+        if (typeof renderParentPortal === "function") {
+          renderParentPortal();
+        }
+      }
+    };
 
     let activeParentDeskTab = "today";
 
@@ -18268,6 +18399,12 @@
       if (!c || c === "Parent Pickup" || c.toLowerCase().includes("parent pickup")) {
         return t("Parent Pickup", "രക്ഷിതാവ് നേരിട്ട്");
       }
+      if (c.toLowerCase().includes("school bus")) {
+        return t("School Bus", "സ്കൂൾ ബസ്");
+      }
+      if (c.toLowerCase().includes("own vehicle")) {
+        return t("Own Vehicle", "സ്വന്തം വാഹനം");
+      }
       if (c.toLowerCase().includes("madrasa van") || c.toLowerCase().includes("campus bus")) {
         return t("Madrasa Van / Campus Bus", "മദ്രസ വാൻ / ബസ്");
       }
@@ -18276,6 +18413,9 @@
       }
       if (c.toLowerCase().includes("auto") || c.toLowerCase().includes("public")) {
         return t("Auto / Public Transport", "ഓട്ടോ / പൊതുഗതാഗതം");
+      }
+      if (c.toLowerCase() === "other") {
+        return t("Other", "മറ്റുള്ളവ");
       }
       if (c.toLowerCase().includes("residential")) {
         return t("Residential Hostel", "റെസിഡൻഷ്യൽ ഹോസ്റ്റൽ");
