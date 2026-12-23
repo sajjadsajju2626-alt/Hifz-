@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Hifz Institution Portal — Hifz Tracker</title>
   <meta name="description" content="Hifz college and Day Madrasa memorization tracker with Sabaq/Sabqi/Manzil verification, transit &amp; pickup tracking, School Exam Mode, Parent Home-Revision digital sign-off, and Automatic Monthly Akhlaq grading." />
   <meta property="og:title" content="Hifz Institution Portal — Hifz Tracker" />
@@ -142,28 +142,28 @@
     window.fDb = db;
     window.fDoc = doc;
     window.fSetDoc = (...args) => {
-      if (window.demoMode === true) {
+      if (window.demoMode === true || (window.demoState && window.demoState.active === true)) {
         console.info("[Demo Sandbox] Blocked Firestore setDoc to keep live production data safe.");
         return Promise.resolve();
       }
       return setDoc(...args);
     };
     window.fUpdateDoc = (...args) => {
-      if (window.demoMode === true) {
+      if (window.demoMode === true || (window.demoState && window.demoState.active === true)) {
         console.info("[Demo Sandbox] Blocked Firestore updateDoc to keep live production data safe.");
         return Promise.resolve();
       }
       return updateDoc(...args);
     };
     window.fAddDoc = (...args) => {
-      if (window.demoMode === true) {
+      if (window.demoMode === true || (window.demoState && window.demoState.active === true)) {
         console.info("[Demo Sandbox] Blocked Firestore addDoc to keep live production data safe.");
         return Promise.resolve({ id: "demo-sandbox-noop" });
       }
       return addDoc(...args);
     };
     window.fDeleteDoc = (...args) => {
-      if (window.demoMode === true) {
+      if (window.demoMode === true || (window.demoState && window.demoState.active === true)) {
         console.info("[Demo Sandbox] Blocked Firestore deleteDoc to keep live production data safe.");
         return Promise.resolve();
       }
@@ -2597,6 +2597,64 @@
       background: #b91c1c;
     }
 
+    .auth-demo-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 1rem 0 0.85rem;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .auth-demo-divider::before,
+    .auth-demo-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .btn-try-demo-sandbox {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px dashed #f59e0b;
+      background: #fffbeb;
+      color: #064e3b;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      box-sizing: border-box;
+      line-height: 1.3;
+    }
+    .btn-try-demo-sandbox:hover {
+      background: #fef3c7;
+      border-color: #d97706;
+    }
+    .btn-try-demo-sandbox:focus-visible {
+      outline: 2px solid #d97706;
+      outline-offset: 2px;
+    }
+    .demo-sandbox-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
     @media (max-width: 640px) {
       .demo-switcher-bar {
         padding: 10px 12px;
@@ -2739,6 +2797,301 @@
         gap: 10px;
       }
     }
+
+    /* Mobile-First Principal / Admin Fixed Bottom Icon Navigation Bar */
+    .principal-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      body.has-principal-bottom-nav .principal-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        gap: 2px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9500;
+        background: rgba(255, 255, 255, 0.98);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid #e2e8f0;
+        box-shadow: 0 -4px 20px rgba(4, 57, 39, 0.08);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100vw;
+      }
+
+      body.has-principal-bottom-nav #main-nav-tabs,
+      body.has-principal-bottom-nav #principal-sub-tabs {
+        display: none !important;
+      }
+
+      body.has-principal-bottom-nav main {
+        padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      body.has-principal-bottom-nav #main-app-header .header-inner {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0.55rem 0.75rem;
+      }
+
+      body.has-principal-bottom-nav #header-brand-container {
+        flex: 1 1 0%;
+        min-width: 0;
+        overflow: hidden;
+        gap: 6px !important;
+      }
+
+      body.has-principal-bottom-nav #header-brand-container > div {
+        min-width: 0;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+      }
+
+      body.has-principal-bottom-nav #college-name-display {
+        font-size: 1.08rem;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+
+      body.has-principal-bottom-nav #header-demo-sandbox-badge {
+        font-size: 0.62rem !important;
+        padding: 2px 6px !important;
+        flex-shrink: 0;
+      }
+
+      body.has-principal-bottom-nav #main-app-header .header-actions {
+        flex-shrink: 0;
+        gap: 6px !important;
+      }
+
+      body.has-principal-bottom-nav #btn-header-bell {
+        padding: 6px 8px !important;
+        font-size: 0.86rem !important;
+        flex-shrink: 0;
+      }
+
+      body.has-principal-bottom-nav #header-lang-select {
+        padding: 5px 6px !important;
+        font-size: 0.72rem !important;
+        flex-shrink: 0;
+      }
+
+      body.has-principal-bottom-nav #btn-header-auth {
+        padding: 6px 10px !important;
+        font-size: 0.72rem !important;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Lift toast cleanly above fixed bottom navigation bar */
+      body.has-principal-bottom-nav #app-toast {
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+        left: 12px !important;
+        right: 12px !important;
+        max-width: calc(100vw - 24px) !important;
+        font-size: 0.78rem !important;
+        padding: 10px 14px !important;
+        box-sizing: border-box !important;
+      }
+
+      @media (max-width: 640px) {
+        body.has-principal-bottom-nav #main-app-header .header-inner {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 6px;
+          padding: 0.55rem 0.75rem;
+        }
+        body.has-principal-bottom-nav #header-brand-container {
+          width: 100%;
+          flex: 0 0 auto;
+        }
+        body.has-principal-bottom-nav #college-name-display {
+          font-size: 1.12rem;
+          flex: 1 1 auto;
+        }
+        body.has-principal-bottom-nav #header-demo-sandbox-badge {
+          display: none !important;
+        }
+        body.has-principal-bottom-nav #main-app-header .header-actions {
+          width: 100%;
+          justify-content: flex-end;
+          gap: 6px !important;
+        }
+      }
+
+      body.has-principal-bottom-nav .principal-header-bar {
+        margin-bottom: 0.9rem;
+        justify-content: stretch;
+      }
+
+      body.has-principal-bottom-nav .admin-header-controls {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 8px;
+        box-sizing: border-box;
+      }
+
+      body.has-principal-bottom-nav .btn-quick-tour {
+        flex: 0 0 auto;
+        width: auto;
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 0.76rem;
+        white-space: nowrap;
+      }
+
+      body.has-principal-bottom-nav .demo-mode-switch-card {
+        flex: 1 1 0%;
+        min-width: 0;
+        width: auto;
+        padding: 6px 10px;
+        box-sizing: border-box;
+      }
+
+      body.has-principal-bottom-nav .demo-mode-switch-label {
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      body.has-principal-bottom-nav .demo-mode-switch-title {
+        font-size: 0.76rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      body.has-principal-bottom-nav .demo-mode-status-pill {
+        display: none;
+      }
+
+      .p-bottom-nav-btn {
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        border: none;
+        margin: 0;
+        padding: 4px 2px 3px;
+        min-width: 0;
+        min-height: 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        cursor: pointer;
+        color: #64748b;
+        font-family: inherit;
+        transition: color 0.16s ease, transform 0.1s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .p-bottom-nav-btn:active {
+        transform: scale(0.95);
+      }
+
+      .p-bottom-nav-btn:focus-visible {
+        outline: 2px solid #059669;
+        outline-offset: -2px;
+        border-radius: 12px;
+      }
+
+      .p-bottom-nav-icon-pill {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 29px;
+        border-radius: 999px;
+        background: transparent;
+        color: inherit;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+
+      .p-bottom-nav-icon-pill svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
+      .p-bottom-nav-label {
+        display: block;
+        max-width: 100%;
+        font-size: 0.62rem;
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+      }
+
+      .p-bottom-nav-btn.is-active {
+        color: #065f46;
+      }
+
+      .p-bottom-nav-btn.is-active .p-bottom-nav-icon-pill {
+        background: #dcfce7;
+        color: #15803d;
+      }
+
+      .p-bottom-nav-btn.is-active .p-bottom-nav-label {
+        font-weight: 800;
+        color: #065f46;
+      }
+
+      .p-bottom-nav-badge {
+        position: absolute;
+        top: -2px;
+        right: 4px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: #ffffff;
+        font-size: 0.58rem;
+        font-weight: 800;
+        line-height: 16px;
+        text-align: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        box-sizing: border-box;
+      }
+
+      .p-bottom-nav-badge.is-zero {
+        display: none;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .p-bottom-nav-icon-pill {
+        width: 42px;
+        height: 27px;
+      }
+      .p-bottom-nav-label {
+        font-size: 0.58rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2858,10 +3211,10 @@
     <div class="demo-switcher-inner">
       <div class="demo-switcher-meta">
         <span id="demo-bar-badge" class="demo-switcher-badge">
-          🧪 DEMO MODE (ഡെമോ മോഡ്)
+          🧪 Demo Sandbox
         </span>
         <span id="demo-bar-hint" class="demo-switcher-hint">
-          Live Firestore data untouched · Switch desks to preview:
+          ഡെമോ സാൻഡ്‌ബോക്സ്: താൽക്കാലിക പരിശോധന മാത്രം
         </span>
       </div>
       <div class="demo-switcher-actions">
@@ -2872,7 +3225,7 @@
           aria-pressed="true"
           onclick="switchDemoPreviewPortal('principal')"
         >
-          🏛️ Principal / Admin View
+          🏛️ Principal / Admin
         </button>
         <button
           type="button"
@@ -2881,7 +3234,7 @@
           aria-pressed="false"
           onclick="switchDemoPreviewPortal('teacher')"
         >
-          👨‍🏫 Ustadh Verification Desk
+          👨‍🏫 Ustadh Desk
         </button>
         <button
           type="button"
@@ -2890,7 +3243,7 @@
           aria-pressed="false"
           onclick="switchDemoPreviewPortal('parent')"
         >
-          👨‍👩‍👦 Parent Portal Desk
+          👨‍👩‍👦 Parent Desk
         </button>
         <button
           type="button"
@@ -2898,7 +3251,7 @@
           class="demo-switcher-btn-exit"
           onclick="handleDemoBarExitClick()"
         >
-          ⏹ Turn Off Demo Mode
+          ഡെമോയിൽ നിന്ന് പുറത്തുകടക്കുക (Exit Demo)
         </button>
       </div>
     </div>
@@ -2991,6 +3344,19 @@
               Sign In to Portal (പോർട്ടലിൽ പ്രവേശിക്കുക)
             </button>
           </form>
+
+          <div id="auth-demo-sandbox-section">
+            <div class="auth-demo-divider"><span>OR</span></div>
+            <button
+              type="button"
+              id="btn-try-demo-sandbox"
+              class="btn-try-demo-sandbox"
+              onclick="enterDemoSandbox()"
+            >
+              <span id="btn-try-demo-sandbox-label">ട്രൈ ഡെമോ ഹിഫ്സ് (Try Demo Hifz)</span>
+              <span class="demo-sandbox-pill-badge">Demo Sandbox</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -4830,6 +5196,105 @@
 
   </main>
 
+  <!-- MOBILE-FIRST PRINCIPAL / ADMIN BOTTOM NAVIGATION BAR -->
+  <nav id="principal-bottom-nav" class="principal-bottom-nav no-print" role="tablist" aria-label="Principal Admin Navigation">
+    <button
+      type="button"
+      id="p-bnav-portfolios"
+      class="p-bottom-nav-btn is-active"
+      role="tab"
+      aria-selected="true"
+      aria-label="Portfolio"
+      onclick="switchWorkspace('principal', { subTab: 'portfolios' })"
+    >
+      <span class="p-bottom-nav-icon-pill" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+      </span>
+      <span class="p-bottom-nav-label" id="p-bnav-lbl-portfolios">പ്രോഗ്രസ്</span>
+    </button>
+
+    <button
+      type="button"
+      id="p-bnav-analytics"
+      class="p-bottom-nav-btn"
+      role="tab"
+      aria-selected="false"
+      aria-label="Analytics and Alerts"
+      onclick="switchWorkspace('analytics')"
+    >
+      <span class="p-bottom-nav-icon-pill" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span id="p-bnav-alert-badge" class="p-bottom-nav-badge is-zero">0</span>
+      </span>
+      <span class="p-bottom-nav-label" id="p-bnav-lbl-analytics">അലേർട്ടുകൾ</span>
+    </button>
+
+    <button
+      type="button"
+      id="p-bnav-enroll"
+      class="p-bottom-nav-btn"
+      role="tab"
+      aria-selected="false"
+      aria-label="Students and Admissions"
+      onclick="switchWorkspace('principal', { subTab: 'enroll' })"
+    >
+      <span class="p-bottom-nav-icon-pill" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <line x1="19" y1="8" x2="19" y2="14"></line>
+          <line x1="22" y1="11" x2="16" y2="11"></line>
+        </svg>
+      </span>
+      <span class="p-bottom-nav-label" id="p-bnav-lbl-enroll">വിദ്യാർത്ഥികൾ</span>
+    </button>
+
+    <button
+      type="button"
+      id="p-bnav-notices"
+      class="p-bottom-nav-btn"
+      role="tab"
+      aria-selected="false"
+      aria-label="Notices"
+      onclick="switchWorkspace('principal', { subTab: 'notices' })"
+    >
+      <span class="p-bottom-nav-icon-pill" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </span>
+      <span class="p-bottom-nav-label" id="p-bnav-lbl-notices">നോട്ടീസ്</span>
+    </button>
+
+    <button
+      type="button"
+      id="p-bnav-settings"
+      class="p-bottom-nav-btn"
+      role="tab"
+      aria-selected="false"
+      aria-label="Campus Settings"
+      onclick="switchWorkspace('principal', { subTab: 'settings' })"
+    >
+      <span class="p-bottom-nav-icon-pill" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </span>
+      <span class="p-bottom-nav-label" id="p-bnav-lbl-settings">ക്രമീകരണം</span>
+    </button>
+  </nav>
+
   <!-- APPLICATION LOGIC -->
   <script>
     // Initial Seed Data
@@ -6225,8 +6690,114 @@
       } catch (e) {}
     }
 
+    const DEMO_SESSION_STATE_KEY = "hifz_demo_sandbox_state";
+    let demoState = null;
+    window.demoState = null;
     let preDemoLiveSnapshot = null;
+    let preDemoMadrasaId = null;
+    let preDemoCustomTraitsSnapshot = null;
     let activeDemoPreviewDesk = "principal";
+
+    function createInitialDemoState(initialRole) {
+      return {
+        active: true,
+        isStandalone: true,
+        activeRole: initialRole === "teacher" || initialRole === "parent" ? initialRole : "principal",
+        activeView: initialRole === "teacher" ? "teacher" : initialRole === "parent" ? "parent" : "principal",
+        subTab: "portfolios",
+        parentStudentId: "STD-101",
+        campusName: t("Hifz Institution (Demo)", "ഹിഫ്ള് സ്ഥാപനം (ഡെമോ)"),
+        campusLocation: t("Hifz Tracker Portal (Demo)", "ഹിഫ്ള് ട്രാക്കർ പോർട്ടൽ (ഡെമോ)"),
+        academicTerm: "1448 AH · Rabi Al-Thani Term",
+        students: JSON.parse(JSON.stringify(INITIAL_STUDENTS)),
+        teachers: JSON.parse(JSON.stringify(INITIAL_TEACHERS)),
+        logs: sortLogsChronologicallyDesc(JSON.parse(JSON.stringify(INITIAL_LOGS))),
+        schedules: JSON.parse(JSON.stringify(INITIAL_SCHEDULES)),
+        notices: JSON.parse(JSON.stringify(INITIAL_NOTICES)),
+        alerts: JSON.parse(JSON.stringify(INITIAL_PARENT_ALERTS)),
+        customTraits: JSON.parse(JSON.stringify(DEFAULT_TRAITS)),
+        removedDefaultTraits: [],
+        updatedAt: Date.now()
+      };
+    }
+
+    function persistDemoState() {
+      if (!demoState || !demoState.active) return;
+      try {
+        sessionStorage.setItem(DEMO_SESSION_STATE_KEY, JSON.stringify(demoState));
+      } catch (e) {}
+    }
+
+    function loadSavedDemoState() {
+      try {
+        const raw = sessionStorage.getItem(DEMO_SESSION_STATE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.active === true && Array.isArray(parsed.students)) {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function clearDemoState() {
+      demoState = null;
+      window.demoState = null;
+      try {
+        sessionStorage.removeItem(DEMO_SESSION_STATE_KEY);
+        sessionStorage.removeItem("hifz_demo_sandbox_active");
+        sessionStorage.removeItem("demoMode");
+      } catch (e) {}
+      try {
+        localStorage.removeItem("hifz_demo_sandbox_active");
+        localStorage.removeItem("demoMode");
+      } catch (e) {}
+    }
+
+    function syncInMemoryWorkspaceToDemoState() {
+      if (!isDemoSandbox || !currentUser || !currentUser.isDemoSandbox) return;
+      if (!demoState) {
+        demoState = createInitialDemoState(activeDemoPreviewDesk || currentUser.role || "principal");
+        window.demoState = demoState;
+      }
+      demoState.active = true;
+      demoState.isStandalone = true;
+      demoState.activeRole = activeDemoPreviewDesk || currentUser.role || "principal";
+      if (currentActiveView && currentActiveView !== "auth") {
+        demoState.activeView = currentActiveView;
+      }
+      demoState.subTab = currentActivePrincipalTab || "portfolios";
+      demoState.parentStudentId = currentParentStudentId || "STD-101";
+      demoState.campusName = demoSandboxCampusName || demoState.campusName || "";
+      demoState.campusLocation = demoSandboxCampusLocation || demoState.campusLocation || "";
+      demoState.academicTerm = demoSandboxAcademicTerm || demoState.academicTerm || "1448 AH · Rabi Al-Thani Term";
+      demoState.students = JSON.parse(JSON.stringify(globalStudents || []));
+      demoState.teachers = JSON.parse(JSON.stringify(globalTeachers || []));
+      demoState.logs = JSON.parse(JSON.stringify(globalLogs || []));
+      demoState.schedules = JSON.parse(JSON.stringify(globalSchedules || []));
+      demoState.notices = JSON.parse(JSON.stringify(globalNotices || []));
+      demoState.alerts = JSON.parse(JSON.stringify(globalParentAlerts || []));
+      demoState.customTraits = JSON.parse(JSON.stringify(customTraits || []));
+      demoState.removedDefaultTraits = JSON.parse(JSON.stringify(removedDefaultTraits || []));
+      demoState.updatedAt = Date.now();
+      persistDemoState();
+    }
+
+    function applyDemoStateToMemory(stateObj) {
+      if (!stateObj) return;
+      globalStudents = JSON.parse(JSON.stringify(stateObj.students || INITIAL_STUDENTS));
+      globalTeachers = JSON.parse(JSON.stringify(stateObj.teachers || INITIAL_TEACHERS));
+      globalLogs = sortLogsChronologicallyDesc(JSON.parse(JSON.stringify(stateObj.logs || INITIAL_LOGS)));
+      globalSchedules = JSON.parse(JSON.stringify(stateObj.schedules || INITIAL_SCHEDULES));
+      globalNotices = JSON.parse(JSON.stringify(stateObj.notices || INITIAL_NOTICES));
+      globalParentAlerts = JSON.parse(JSON.stringify(stateObj.alerts || INITIAL_PARENT_ALERTS));
+      customTraits = JSON.parse(JSON.stringify(Array.isArray(stateObj.customTraits) ? stateObj.customTraits : DEFAULT_TRAITS));
+      removedDefaultTraits = JSON.parse(JSON.stringify(Array.isArray(stateObj.removedDefaultTraits) ? stateObj.removedDefaultTraits : []));
+      currentParentStudentId = stateObj.parentStudentId || (globalStudents[0] ? globalStudents[0].studentId : "STD-101");
+      demoSandboxCampusName = stateObj.campusName || "";
+      demoSandboxCampusLocation = stateObj.campusLocation || "";
+      demoSandboxAcademicTerm = stateObj.academicTerm || "1448 AH · Rabi Al-Thani Term";
+    }
 
     function getActiveDemoDeskRole() {
       if (!isDemoSandbox || !currentUser) return currentUser ? currentUser.role : "principal";
@@ -6237,13 +6808,12 @@
     }
 
     function loadDemoSandboxDataInMemory() {
-      globalStudents = JSON.parse(JSON.stringify(INITIAL_STUDENTS));
-      globalTeachers = JSON.parse(JSON.stringify(INITIAL_TEACHERS));
-      globalLogs = sortLogsChronologicallyDesc(JSON.parse(JSON.stringify(INITIAL_LOGS)));
-      globalSchedules = JSON.parse(JSON.stringify(INITIAL_SCHEDULES));
-      globalNotices = JSON.parse(JSON.stringify(INITIAL_NOTICES));
-      globalParentAlerts = JSON.parse(JSON.stringify(INITIAL_PARENT_ALERTS));
-      currentParentStudentId = "STD-101";
+      if (!demoState || !demoState.active) {
+        demoState = createInitialDemoState("principal");
+        window.demoState = demoState;
+      }
+      applyDemoStateToMemory(demoState);
+      persistDemoState();
     }
 
     function injectDemoSandboxDataIntoWorkspace() {
@@ -6465,7 +7035,12 @@
 
     function saveLiveCollectionsToLocal() {
       // STRICT PROTECTION: Never overwrite Live Data in localStorage while inside Demo Sandbox
-      if (isDemoSandbox) return;
+      if (isDemoSandbox) {
+        if (currentUser && currentUser.isDemoSandbox) {
+          syncInMemoryWorkspaceToDemoState();
+        }
+        return;
+      }
       const mId = (currentMadrasaId || deviceMadrasaId).trim().toUpperCase();
       try {
         if (demoCleared || cleanDatabaseMode) {
@@ -7966,6 +8541,9 @@
       renderCustomTraitsUI();
       populateStudentSelectors();
       renderAllViews();
+      if (typeof syncPrincipalBottomNavUI === "function") {
+        syncPrincipalBottomNavUI();
+      }
       if (window.showToast) {
         const label = appLanguage === "en" ? "English" : "മലയാളം";
         window.showToast(t(`App language updated to ${label}`, `ഭാഷ മാറ്റി: ${label}`));
@@ -8310,6 +8888,8 @@
           localStorage.setItem(`hifz_custom_traits_${mId}`, JSON.stringify(customTraits));
           localStorage.setItem("hifz_removed_default_traits", JSON.stringify(removedDefaultTraits));
         } catch (err) {}
+      } else if (currentUser && currentUser.isDemoSandbox) {
+        syncInMemoryWorkspaceToDemoState();
       }
       if (labelInp) labelInp.value = "";
       renderCustomTraitsUI();
@@ -8343,6 +8923,8 @@
           localStorage.setItem(`hifz_custom_traits_${mId}`, JSON.stringify(customTraits));
           localStorage.setItem("hifz_removed_default_traits", JSON.stringify(removedDefaultTraits));
         } catch (err) {}
+      } else if (currentUser && currentUser.isDemoSandbox) {
+        syncInMemoryWorkspaceToDemoState();
       }
       renderCustomTraitsUI();
       await syncCampusConfigToFirestore();
@@ -8375,6 +8957,8 @@
           localStorage.setItem(`hifz_custom_traits_${mId}`, JSON.stringify(customTraits));
           localStorage.setItem("hifz_removed_default_traits", JSON.stringify(removedDefaultTraits));
         } catch (err) {}
+      } else if (currentUser && currentUser.isDemoSandbox) {
+        syncInMemoryWorkspaceToDemoState();
       }
       renderCustomTraitsUI();
       await syncCampusConfigToFirestore();
@@ -8399,6 +8983,8 @@
           localStorage.setItem(`hifz_custom_traits_${mId}`, JSON.stringify(customTraits));
           localStorage.setItem("hifz_removed_default_traits", JSON.stringify([]));
         } catch (err) {}
+      } else if (currentUser && currentUser.isDemoSandbox) {
+        syncInMemoryWorkspaceToDemoState();
       }
       renderCustomTraitsUI();
       await syncCampusConfigToFirestore();
@@ -10381,6 +10967,9 @@
         demoSandboxCampusName = name;
         demoSandboxCampusLocation = sub;
         demoSandboxAcademicTerm = academicTerm;
+        if (currentUser && currentUser.isDemoSandbox) {
+          syncInMemoryWorkspaceToDemoState();
+        }
         updateCampusIdentityUI();
         applyCampusModeUI();
         if (window.showToast) {
@@ -10466,6 +11055,11 @@
 
     function persistActiveSession(userObj) {
       if (!userObj || !userObj.role) return;
+      // STRICT ISOLATION: Standalone demo sessions NEVER overwrite live Principal/Master session keys
+      if (userObj.isDemoSandbox) {
+        persistDemoState();
+        return;
+      }
       const serialized = JSON.stringify(userObj);
       try {
         sessionStorage.setItem(SESSION_STORAGE_KEY, serialized);
@@ -10503,6 +11097,17 @@
 
     function persistActiveNavigationState(override) {
       if (!currentUser || !currentUser.role) return;
+      // STRICT ISOLATION: Standalone demo navigation NEVER overwrites live Principal/Master nav keys
+      if (currentUser.isDemoSandbox) {
+        if (override && override.view && override.view !== "auth" && demoState) {
+          demoState.activeView = override.view;
+        }
+        if (override && override.subTab && demoState) {
+          demoState.subTab = override.subTab;
+        }
+        syncInMemoryWorkspaceToDemoState();
+        return;
+      }
       const resolvedView = (override && override.view) || currentActiveView;
       if (!resolvedView || resolvedView === "auth") return;
       const payload = {
@@ -10917,6 +11522,10 @@
         if (el) el.classList.toggle("active", tab.active);
       });
 
+      if (typeof syncPrincipalBottomNavUI === "function") {
+        syncPrincipalBottomNavUI();
+      }
+
       persistActiveNavigationState();
       renderAllViews();
       if (window.lucide) window.lucide.createIcons();
@@ -10962,6 +11571,9 @@
           if (navNotices) navNotices.classList.remove("active");
           navSettings.classList.add("active");
         }
+      }
+      if (typeof syncPrincipalBottomNavUI === "function") {
+        syncPrincipalBottomNavUI();
       }
       if (!opts.skipHistory) {
         window.pushAppHistoryState({ view: "principal", subTab: currentActivePrincipalTab, modal: null }, Boolean(opts.replaceHistory));
@@ -14096,7 +14708,9 @@
       const btnExit = document.getElementById("demo-bar-btn-exit");
 
       if (badgeEl) {
-        badgeEl.innerText = t("🧪 DEMO MODE · SANDBOX", "🧪 ഡെമോ മോഡ് · സാൻഡ്ബോക്സ്");
+        badgeEl.innerText = isAdminSessionDemo
+          ? t("🧪 DEMO MODE · SANDBOX", "🧪 ഡെമോ മോഡ് · സാൻഡ്ബോക്സ്")
+          : "🧪 Demo Sandbox";
       }
       if (hintEl) {
         hintEl.innerText = isAdminSessionDemo
@@ -14104,19 +14718,16 @@
               "Live Firestore data is 100% protected · Preview any desk without logging out:",
               "യഥാർത്ഥ വിവരങ്ങൾ 100% സുരക്ഷിതമാണ് · ലോഗൗട്ട് ചെയ്യാതെ ഏത് ഡെസ്കും പരിശോധിക്കാം:"
             )
-          : t(
-              "Your real data is 100% safe · Switch between all 3 portals below:",
-              "നിങ്ങളുടെ യഥാർത്ഥ വിവരങ്ങൾ 100% സുരക്ഷിതമാണ് · താഴെ നിന്ന് പോർട്ടലുകൾ മാറാം:"
-            );
+          : "ഡെമോ സാൻഡ്‌ബോക്സ്: താൽക്കാലിക പരിശോധന മാത്രം";
       }
 
-      if (btnP) btnP.innerText = t("🏛️ Principal / Admin View", "🏛️ പ്രിൻസിപ്പൽ / അഡ്മിൻ വ്യൂ");
-      if (btnT) btnT.innerText = t("👨‍🏫 Ustadh Verification Desk", "👨‍🏫 ഉസ്താദ് വെരിഫിക്കേഷൻ ഡെസ്ക്");
-      if (btnPar) btnPar.innerText = t("👨‍👩‍👦 Parent Portal Desk", "👨‍👩‍👦 രക്ഷിതാക്കളുടെ പോർട്ടൽ");
+      if (btnP) btnP.innerText = t("🏛️ Principal / Admin", "🏛️ പ്രിൻസിപ്പൽ / അഡ്മിൻ");
+      if (btnT) btnT.innerText = t("👨‍🏫 Ustadh Desk", "👨‍🏫 ഉസ്താദ് ഡെസ്ക്");
+      if (btnPar) btnPar.innerText = t("👨‍👩‍👦 Parent Desk", "👨‍👩‍👦 രക്ഷിതാക്കളുടെ ഡെസ്ക്");
       if (btnExit) {
         btnExit.innerText = isAdminSessionDemo
           ? t("⏹ Turn Off Demo Mode", "⏹ ഡെമോ മോഡ് ഓഫ് ചെയ്യുക")
-          : t("🚪 Exit Demo", "🚪 ഡെമോയിൽ നിന്ന് പുറത്തുകടക്കുക");
+          : "ഡെമോയിൽ നിന്ന് പുറത്തുകടക്കുക (Exit Demo)";
       }
 
       const pairs = [
@@ -14209,8 +14820,8 @@
         return;
       }
 
-      // Case 2: Standalone demo/demo786 sandbox account
-      if (!isDemoSandbox) {
+      // Case 2: Standalone Try Demo Hifz sandbox session (isolated in demoState only)
+      if (!isDemoSandbox || !demoState) {
         isDemoSandbox = true;
         window.demoMode = true;
         loadDemoSandboxDataInMemory();
@@ -14225,7 +14836,7 @@
         currentUser = {
           role: "principal",
           isDemoSandbox: true,
-          madrasaId: currentMadrasaId || "DEMO",
+          madrasaId: "DEMO",
           username: "demo",
           name: "Principal Demo (പ്രിൻസിപ്പൽ ഡെമോ)",
           loginTime: new Date().toISOString()
@@ -14234,7 +14845,7 @@
         currentUser = {
           role: "teacher",
           isDemoSandbox: true,
-          madrasaId: currentMadrasaId || "DEMO",
+          madrasaId: "DEMO",
           username: activeSampleTeacher.username || "demo",
           teacherId: activeSampleTeacher.teacherId || "TCH-1",
           name: activeSampleTeacher.name || "Ustadh Ahmad",
@@ -14244,7 +14855,7 @@
         currentUser = {
           role: "parent",
           isDemoSandbox: true,
-          madrasaId: currentMadrasaId || "DEMO",
+          madrasaId: "DEMO",
           username: activeSampleStd.studentId,
           studentId: activeSampleStd.studentId,
           name: "Parent of " + activeSampleStd.name,
@@ -14253,23 +14864,74 @@
       }
 
       activeDemoPreviewDesk = role;
-      persistActiveSession(currentUser);
       updateDemoPreviewBarButtons(role);
       populateStudentSelectors();
       applyAuthenticatedState(role);
-      persistActiveNavigationState();
+      syncInMemoryWorkspaceToDemoState();
       renderAllViews();
     };
 
+    window.enterDemoSandbox = function() {
+      const banner = document.getElementById("auth-alert-banner");
+      if (banner) banner.classList.add("hidden");
+
+      // Preserve pre-demo live context strictly in memory so live localStorage/sessionStorage keys stay untouched
+      if (!isDemoSandbox) {
+        preDemoMadrasaId = currentMadrasaId || deviceMadrasaId || "";
+        preDemoCustomTraitsSnapshot = {
+          customTraits: JSON.parse(JSON.stringify(customTraits || [])),
+          removedDefaultTraits: JSON.parse(JSON.stringify(removedDefaultTraits || []))
+        };
+      }
+
+      // Unsubscribe any live Firestore listeners before entering the isolated sandbox
+      if (typeof window.unsubscribeRegisteredMadrasas === "function") {
+        window.unsubscribeRegisteredMadrasas();
+      }
+      if (Array.isArray(activeWorkspaceUnsubscribers)) {
+        activeWorkspaceUnsubscribers.forEach((unsub) => {
+          try { if (typeof unsub === "function") unsub(); } catch (e) {}
+        });
+        activeWorkspaceUnsubscribers = [];
+      }
+
+      demoState = createInitialDemoState("principal");
+      window.demoState = demoState;
+      isDemoSandbox = true;
+      window.demoMode = true;
+      applyDemoStateToMemory(demoState);
+      dailyAkhlaqTags = [...getDefaultPositiveTraitLabels()];
+      recalculateDailyAkhlaqDeltaFromTags();
+
+      window.switchDemoPreviewPortal("principal");
+      initializeAppHistoryBaseState();
+      updateCampusIdentityUI();
+      applyCampusModeUI();
+      if (window.showToast) {
+        window.showToast("ഡെമോ സാൻഡ്‌ബോക്സ്: താൽക്കാലിക പരിശോധന മാത്രം · മുകളിലെ ബട്ടണുകൾ ഉപയോഗിച്ച് പോർട്ടലുകൾ മാറാം.");
+      }
+    };
+
     window.exitDemoSandbox = function() {
+      // Discard isolated demoState & demo flags ONLY — never clear saved live Principal/Master session keys
+      clearDemoState();
       isDemoSandbox = false;
       window.demoMode = false;
       activeDemoPreviewDesk = "principal";
-      try {
-        localStorage.setItem("demoMode", "false");
-      } catch (e) {}
-      clearPersistedSessionAndNav();
+      demoSandboxCampusName = "";
+      demoSandboxCampusLocation = "";
       currentUser = null;
+
+      if (preDemoMadrasaId) {
+        currentMadrasaId = preDemoMadrasaId;
+        preDemoMadrasaId = null;
+      }
+      if (preDemoCustomTraitsSnapshot) {
+        customTraits = JSON.parse(JSON.stringify(preDemoCustomTraitsSnapshot.customTraits || DEFAULT_TRAITS));
+        removedDefaultTraits = JSON.parse(JSON.stringify(preDemoCustomTraitsSnapshot.removedDefaultTraits || []));
+        preDemoCustomTraitsSnapshot = null;
+      }
+
       const bar = document.getElementById("demo-preview-switcher-bar");
       if (bar) bar.classList.add("hidden");
       const headerDemoBadge = document.getElementById("header-demo-sandbox-badge");
@@ -14278,7 +14940,7 @@
         headerDemoBadge.style.display = "none";
       }
 
-      // Restore all saved Live Data and Campus Settings from localStorage for this device's workspace
+      // Restore live collections from localStorage for this device's real workspace
       loadLiveCollectionsFromLocal(currentMadrasaId);
 
       const mInp = document.getElementById("auth-madrasa-code");
@@ -14291,14 +14953,16 @@
       updateCampusIdentityUI();
       applyCampusModeUI();
       populateStudentSelectors();
+      renderCustomTraitsUI();
       renderAllViews();
       showAuthView();
+      initializeAppHistoryBaseState();
 
       if (window.showToast) {
         window.showToast(
           t(
-            "✓ Exited Demo Preview — Returned to Live Mode (Your saved data is safe).",
-            "✓ ഡെമോയിൽ നിന്ന് പുറത്തുകടന്നു — ലൈവ് മോഡിലേക്ക് തിരിച്ചെത്തി (നിങ്ങളുടെ വിവരങ്ങൾ സുരക്ഷിതമാണ്)."
+            "✓ Exited Demo Sandbox — Sign in with your real Madrasa Code, Login ID, and password.",
+            "✓ ഡെമോയിൽ നിന്ന് പുറത്തുകടന്നു — യഥാർത്ഥ മദ്രസ കോഡും ലോഗിൻ വിവരങ്ങളും നൽകി പ്രവേശിക്കുക."
           )
         );
       }
@@ -14382,26 +15046,9 @@
         };
       }
 
-      // 0B. Check Master Demo Sandbox Login ("demo" / "demo786") — Unlocks All 3 Portals in Sandbox without touching Live Data
+      // 0B. Check Master Demo Sandbox Login ("demo" / "demo786") — Routes cleanly into isolated demoState sandbox
       if (u.toLowerCase() === "demo" && p === "demo786") {
-        isDemoSandbox = true;
-        window.demoMode = true;
-        try {
-          localStorage.setItem("demoMode", "true");
-          localStorage.setItem("hifz_demo_sandbox_active", "true");
-        } catch (err) {}
-        loadDemoSandboxDataInMemory();
-        window.switchDemoPreviewPortal("principal");
-        initializeAppHistoryBaseState();
-        updateCampusIdentityUI();
-        if (window.showToast) {
-          window.showToast(
-            t(
-              "🔍 Demo Preview Active! Use the top bar to switch between Principal, Ustadh & Parent views.",
-              "🔍 ഡെമോ മോഡ് സജീവമായി! മുകളിലെ ബട്ടണുകൾ ഉപയോഗിച്ച് പ്രിൻസിപ്പൽ, ഉസ്താദ്, പാരന്റ് പോർട്ടലുകൾ കാണാം."
-            )
-          );
-        }
+        window.enterDemoSandbox();
         return { success: true, role: "principal", isDemoSandbox: true };
       }
 
@@ -14753,6 +15400,60 @@
       if (fPrincipal) fPrincipal.style.display = (role === "principal" || (role === "master" && masterInspectingMadrasaId)) ? "inline" : "none";
       if (fAnalytics) fAnalytics.style.display = (role === "principal" || (role === "master" && masterInspectingMadrasaId)) ? "inline" : "none";
       if (fParent) fParent.style.display = (role === "parent" || (role === "master" && masterInspectingMadrasaId)) ? "inline" : "none";
+
+      // Toggle mobile-first bottom icon navigation strictly for Principal / Admin workspace
+      const showPrincipalBottomNav = Boolean(role === "principal" || (role === "master" && masterInspectingMadrasaId));
+      document.body.classList.toggle("has-principal-bottom-nav", showPrincipalBottomNav);
+      if (typeof syncPrincipalBottomNavUI === "function") {
+        syncPrincipalBottomNavUI();
+      }
+    }
+
+    function syncPrincipalBottomNavUI() {
+      const showPrincipalBottomNav = Boolean(
+        currentUser &&
+        (currentUser.role === "principal" || (currentUser.role === "master" && masterInspectingMadrasaId)) &&
+        currentActiveView &&
+        currentActiveView !== "auth" &&
+        currentActiveView !== "master"
+      );
+      document.body.classList.toggle("has-principal-bottom-nav", showPrincipalBottomNav);
+
+      const activeKey =
+        currentActiveView === "analytics"
+          ? "analytics"
+          : currentActiveView === "principal"
+          ? (currentActivePrincipalTab || "portfolios")
+          : "";
+
+      ["portfolios", "analytics", "enroll", "notices", "settings"].forEach((key) => {
+        const btn = document.getElementById("p-bnav-" + key);
+        if (!btn) return;
+        const isAct = key === activeKey;
+        btn.classList.toggle("is-active", isAct);
+        btn.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+
+      const isEn = typeof appLanguage !== "undefined" && appLanguage === "en";
+      const labels = {
+        "p-bnav-lbl-portfolios": isEn ? "Portfolio" : "പ്രോഗ്രസ്",
+        "p-bnav-lbl-analytics": isEn ? "Alerts" : "അലേർട്ടുകൾ",
+        "p-bnav-lbl-enroll": isEn ? "Students" : "വിദ്യാർത്ഥികൾ",
+        "p-bnav-lbl-notices": isEn ? "Notices" : "നോട്ടീസ്",
+        "p-bnav-lbl-settings": isEn ? "Settings" : "ക്രമീകരണം"
+      };
+      Object.keys(labels).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = labels[id];
+      });
+
+      const navCount = document.getElementById("nav-alert-count");
+      const bnavBadge = document.getElementById("p-bnav-alert-badge");
+      if (bnavBadge) {
+        const countNum = navCount ? parseInt(navCount.innerText || "0", 10) || 0 : 0;
+        bnavBadge.innerText = String(countNum);
+        bnavBadge.classList.toggle("is-zero", countNum <= 0);
+      }
     }
 
     // Show ONLY Portal Sign In View (Initial View Lock)
@@ -15827,6 +16528,11 @@
       const alerts = evaluateAutomatedAlerts();
       const navCount = document.getElementById("nav-alert-count");
       if (navCount) navCount.innerText = String(alerts.length);
+      const bnavBadge = document.getElementById("p-bnav-alert-badge");
+      if (bnavBadge) {
+        bnavBadge.innerText = String(alerts.length);
+        bnavBadge.classList.toggle("is-zero", alerts.length <= 0);
+      }
 
       const kpiStrip = document.getElementById("analytics-kpi-strip");
       if (kpiStrip) {
@@ -18638,8 +19344,52 @@
         pInp.defaultValue = "";
       }
 
-      // 1. Restore saved authenticated session & active navigation state BEFORE evaluating history state
+      // 1. Check isolated standalone Demo Sandbox state first (separate sessionStorage key; never overwrites live session keys)
       currentUser = null;
+      const savedDemoState = loadSavedDemoState();
+      if (savedDemoState) {
+        demoState = savedDemoState;
+        window.demoState = demoState;
+        isDemoSandbox = true;
+        window.demoMode = true;
+        preDemoMadrasaId = currentMadrasaId || deviceMadrasaId || "";
+        preDemoCustomTraitsSnapshot = {
+          customTraits: JSON.parse(JSON.stringify(customTraits || [])),
+          removedDefaultTraits: JSON.parse(JSON.stringify(removedDefaultTraits || []))
+        };
+        applyDemoStateToMemory(demoState);
+        const restoredDemoRole = demoState.activeRole === "teacher" || demoState.activeRole === "parent" ? demoState.activeRole : "principal";
+        activeDemoPreviewDesk = restoredDemoRole;
+        const activeSampleStd = globalStudents.find((s) => s.studentId === currentParentStudentId) || globalStudents[0] || { studentId: "STD-101", name: "Zaid Mansoor" };
+        const activeSampleTeacher = globalTeachers[0] || { teacherId: "TCH-1", username: "ustadh1", name: "Ustadh Ahmad" };
+        currentUser =
+          restoredDemoRole === "teacher"
+            ? { role: "teacher", isDemoSandbox: true, madrasaId: "DEMO", username: activeSampleTeacher.username || "demo", teacherId: activeSampleTeacher.teacherId || "TCH-1", name: activeSampleTeacher.name || "Ustadh Ahmad", loginTime: new Date().toISOString() }
+            : restoredDemoRole === "parent"
+            ? { role: "parent", isDemoSandbox: true, madrasaId: "DEMO", username: activeSampleStd.studentId, studentId: activeSampleStd.studentId, name: "Parent of " + activeSampleStd.name, loginTime: new Date().toISOString() }
+            : { role: "principal", isDemoSandbox: true, madrasaId: "DEMO", username: "demo", name: "Principal Demo (പ്രിൻസിപ്പൽ ഡെമോ)", loginTime: new Date().toISOString() };
+        populateStudentSelectors();
+        renderPrincipalTeachersDirectory();
+        applyCampusModeUI();
+        renderCustomTraitsUI();
+        applyAuthenticatedState(currentUser.role, {
+          view: demoState.activeView || restoredDemoRole,
+          subTab: demoState.subTab || "portfolios"
+        });
+        updateDemoPreviewBarButtons(restoredDemoRole);
+        initializeAppHistoryBaseState();
+        hasCompletedInitialRestore = true;
+        isAppHydrating = false;
+        updateCampusIdentityUI();
+        if (window.registerHifzServiceWorker) window.registerHifzServiceWorker();
+        if (window.updateBrowserNotificationStatus) window.updateBrowserNotificationStatus();
+        if (window.updateNotificationsUI) window.updateNotificationsUI();
+        if (window.checkOfflineCatchUpAlerts) window.checkOfflineCatchUpAlerts();
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      // 2. Restore saved live authenticated session & active navigation state BEFORE evaluating history state
       let savedSession = loadSavedSession();
       let savedNavState = loadSavedNavigationState();
 
