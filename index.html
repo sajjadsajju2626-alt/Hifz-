@@ -3092,6 +3092,506 @@
         font-size: 0.58rem;
       }
     }
+
+    /* Mobile-First Ustadh Desk 4-Step Bottom Icon Navigation Bar (matches Principal pill & badge style) */
+    .ustadh-bottom-nav {
+      display: none;
+    }
+
+    #view-teacher #day-college-controls,
+    #view-teacher #residential-campus-controls,
+    #view-teacher #online-academy-controls,
+    #view-teacher #attendance-buttons-container,
+    #view-teacher #sec-sabaq,
+    #view-teacher #sec-home-revision,
+    #view-teacher #sec-akhlaq,
+    #view-teacher #selected-student-snapshot {
+      scroll-margin-top: 86px;
+    }
+
+    @media (max-width: 1024px) {
+      body.has-ustadh-bottom-nav .ustadh-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: center;
+        gap: 2px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9520;
+        background: rgba(255, 255, 255, 0.98);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid #e2e8f0;
+        box-shadow: 0 -4px 20px rgba(4, 57, 39, 0.08);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100vw;
+      }
+
+      body.has-ustadh-bottom-nav main {
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      body.has-ustadh-bottom-nav #app-toast {
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+        left: 12px !important;
+        right: 12px !important;
+        max-width: calc(100vw - 24px) !important;
+        font-size: 0.78rem !important;
+        padding: 10px 14px !important;
+        box-sizing: border-box !important;
+      }
+
+      .u-bottom-nav-btn {
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        border: none;
+        margin: 0;
+        padding: 4px 2px 3px;
+        min-width: 0;
+        min-height: 54px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        cursor: pointer;
+        color: #64748b;
+        font-family: inherit;
+        transition: color 0.16s ease, transform 0.1s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .u-bottom-nav-btn:active {
+        transform: scale(0.95);
+      }
+
+      .u-bottom-nav-btn:focus-visible {
+        outline: 2px solid #059669;
+        outline-offset: -2px;
+        border-radius: 12px;
+      }
+
+      .u-bottom-nav-icon-pill {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 29px;
+        border-radius: 999px;
+        background: transparent;
+        color: inherit;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+
+      .u-bottom-nav-icon-pill svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
+      .u-bottom-nav-label {
+        display: block;
+        max-width: 100%;
+        font-size: 0.61rem;
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+      }
+
+      .u-bottom-nav-btn.is-active {
+        color: #065f46;
+      }
+
+      .u-bottom-nav-btn.is-active .u-bottom-nav-icon-pill {
+        background: #dcfce7;
+        color: #15803d;
+      }
+
+      .u-bottom-nav-btn.is-active .u-bottom-nav-label {
+        font-weight: 800;
+        color: #065f46;
+      }
+
+      .u-bottom-nav-badge {
+        position: absolute;
+        top: -3px;
+        right: 3px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: #ffffff;
+        font-size: 0.58rem;
+        font-weight: 800;
+        line-height: 16px;
+        text-align: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        box-sizing: border-box;
+      }
+
+      .u-bottom-nav-badge.is-zero {
+        display: none;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .u-bottom-nav-icon-pill {
+        width: 44px;
+        height: 27px;
+      }
+      .u-bottom-nav-label {
+        font-size: 0.56rem;
+      }
+    }
+
+    /* Guided Ustadh Desk Single-Section Tabs & Next/Back Step Buttons (mobile/tablet only) */
+    .u-step-nav-bar {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      #view-teacher .desk-grid {
+        gap: 12px;
+      }
+
+      /* Always hide the standalone form submit on mobile/tablet; Step 4 preview bar renders the primary submit button */
+      #view-teacher #btn-save-log {
+        display: none !important;
+      }
+
+      /* Hide non-active step sections cleanly without interfering with .hidden campus-mode classes */
+      #view-teacher:not([data-ustadh-step="attendance"]) #teacher-parent-alert-banner,
+      #view-teacher:not([data-ustadh-step="attendance"]) #teacher-last-session-banner,
+      #view-teacher:not([data-ustadh-step="attendance"]) #day-college-controls,
+      #view-teacher:not([data-ustadh-step="attendance"]) #residential-campus-controls,
+      #view-teacher:not([data-ustadh-step="attendance"]) #online-academy-controls,
+      #view-teacher:not([data-ustadh-step="attendance"]) #u-step-attendance-group,
+      #view-teacher:not([data-ustadh-step="attendance"]) #u-step-nav-attendance {
+        display: none !important;
+      }
+
+      #view-teacher:not([data-ustadh-step="hifz"]) #sec-sabaq,
+      #view-teacher:not([data-ustadh-step="hifz"]) #sec-sabqi,
+      #view-teacher:not([data-ustadh-step="hifz"]) #sec-manzil,
+      #view-teacher:not([data-ustadh-step="hifz"]) #u-step-nav-hifz {
+        display: none !important;
+      }
+
+      #view-teacher:not([data-ustadh-step="homework"]) #sec-home-revision,
+      #view-teacher:not([data-ustadh-step="homework"]) #sec-akhlaq,
+      #view-teacher:not([data-ustadh-step="homework"]) #u-step-nav-homework {
+        display: none !important;
+      }
+
+      #view-teacher:not([data-ustadh-step="preview"]) .ustadh-right-col,
+      #view-teacher:not([data-ustadh-step="preview"]) #u-step-nav-preview {
+        display: none !important;
+      }
+
+      /* Keep the Student Selector compact at the top on every step */
+      #view-teacher[data-ustadh-step="preview"] .ustadh-left-col > .card-header-row,
+      #view-teacher[data-ustadh-step="preview"] #sync-status-banner,
+      #view-teacher[data-ustadh-step="hifz"] .ustadh-left-col > .card-header-row,
+      #view-teacher[data-ustadh-step="homework"] .ustadh-left-col > .card-header-row {
+        display: none !important;
+      }
+
+      #view-teacher[data-ustadh-step="preview"] .ustadh-left-col {
+        padding: 12px 14px !important;
+      }
+
+      #view-teacher[data-ustadh-step="preview"] #u-step-student-selector {
+        margin-bottom: 0 !important;
+      }
+
+      #view-teacher[data-ustadh-step="hifz"] #u-step-student-selector,
+      #view-teacher[data-ustadh-step="homework"] #u-step-student-selector {
+        padding-bottom: 10px;
+        margin-bottom: 12px !important;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      #view-teacher #u-step-student-selector label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #065f46;
+      }
+
+      #view-teacher #u-step-student-selector #btn-ustadh-capture-photo {
+        padding: 4px 8px !important;
+        font-size: 0.7rem !important;
+      }
+
+      #view-teacher #u-step-student-selector select {
+        font-size: 0.85rem;
+        padding: 8px 10px;
+      }
+
+      /* Subtle fade-in on tab switch */
+      #view-teacher .u-step-nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      #view-teacher .u-step-nav-bar.u-step-nav-single {
+        justify-content: flex-end;
+      }
+
+      #view-teacher #u-step-nav-preview {
+        margin-top: 12px;
+        padding: 12px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(4, 57, 39, 0.05);
+      }
+
+      .u-step-btn {
+        appearance: none;
+        -webkit-appearance: none;
+        border-radius: 10px;
+        padding: 11px 14px;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        line-height: 1.25;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        transition: transform 0.1s ease, background-color 0.16s ease, opacity 0.16s ease;
+        -webkit-tap-highlight-color: transparent;
+        min-height: 44px;
+        box-sizing: border-box;
+      }
+
+      .u-step-btn:active {
+        transform: scale(0.97);
+      }
+
+      .u-step-btn-back {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .u-step-btn-next {
+        background: #059669;
+        color: #ffffff;
+        border: 1px solid #047857;
+        flex: 1 1 auto;
+        box-shadow: 0 2px 6px rgba(5, 150, 105, 0.22);
+      }
+
+      .u-step-nav-single .u-step-btn-next {
+        flex: 0 0 auto;
+        min-width: 190px;
+      }
+
+      .u-step-btn-save {
+        background: #043927;
+        color: #ffffff;
+        border: 1px solid #064e3b;
+        flex: 1 1 auto;
+        box-shadow: 0 2px 8px rgba(4, 57, 39, 0.25);
+      }
+
+      .u-step-btn-save:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+    }
+
+    /* Clean 4-Tab Parent Desk Navigation & Mobile Polish */
+    .parent-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+
+    .parent-header-actions #parent-student-switcher {
+      flex: 1 1 200px;
+      min-width: 0;
+      max-width: 100%;
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .parent-header-print-btn {
+      width: auto;
+      max-width: 100%;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .parent-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .parent-tab-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+      min-height: 52px;
+      text-align: center;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .parent-tab-btn .p-tab-ico {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .parent-tab-btn .p-tab-lbl {
+      display: block;
+      max-width: 100%;
+      font-size: 0.7rem;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .parent-tab-btn.is-active {
+      background: #dcfce7;
+      color: #065f46;
+      border-color: #86efac;
+      box-shadow: 0 1px 3px rgba(6, 95, 70, 0.12);
+    }
+
+    #view-parent:not([data-parent-tab="today"]) [data-parent-panel="today"],
+    #view-parent:not([data-parent-tab="progress"]) [data-parent-panel="progress"],
+    #view-parent:not([data-parent-tab="notices"]) [data-parent-panel="notices"],
+    #view-parent:not([data-parent-tab="history"]) [data-parent-panel="history"] {
+      display: none !important;
+    }
+
+    .parent-quick-actions-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .parent-quick-action-btn {
+      font-size: 0.78rem;
+      padding: 9px 12px;
+      line-height: 1.35;
+      white-space: normal;
+      word-break: break-word;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-sizing: border-box;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .parent-history-print-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 640px) {
+      #view-parent .parent-header-card .card-header-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .parent-header-actions {
+        width: 100%;
+      }
+
+      .parent-header-actions #parent-student-switcher,
+      .parent-header-print-btn {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+
+      .parent-tabs-bar {
+        gap: 4px;
+        padding: 4px;
+      }
+
+      .parent-tab-btn {
+        padding: 7px 3px;
+        min-height: 50px;
+      }
+
+      .parent-tab-btn .p-tab-lbl {
+        font-size: 0.61rem;
+        line-height: 1.18;
+      }
+
+      #parent-day-college-cards {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+
+      .parent-quick-action-btn {
+        width: 100%;
+        flex: 1 1 100%;
+        font-size: 0.75rem;
+        padding: 9px 10px;
+      }
+
+      .parent-history-print-wrap .btn-secondary {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3362,10 +3862,10 @@
     </section>
 
     <!-- 1. TEACHER / USTADH DESK VIEW -->
-    <section id="view-teacher" class="hidden">
+    <section id="view-teacher" class="hidden" data-ustadh-step="attendance">
       <div class="desk-grid">
         <!-- Left Column: Daily Verification & Akhlaq Form -->
-        <div class="card">
+        <div class="card ustadh-left-col">
           <div class="card-header-row">
             <div>
               <h2 class="card-title">Daily Hifz &amp; Akhlaq Verification Desk</h2>
@@ -3391,7 +3891,7 @@
 
           <form id="teacher-verification-form" onsubmit="handleLogSubmit(event)" novalidate>
             <!-- Student Selector & Profile Photo Action Row -->
-            <div class="form-group" style="margin-bottom:0.75rem;">
+            <div class="form-group" id="u-step-student-selector" style="margin-bottom:0.75rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px;">
                 <label for="t-student-select" style="margin:0;">Select Student (വിദ്യാർത്ഥി)</label>
                 <button
@@ -3710,7 +4210,7 @@
             </div>
 
             <!-- Attendance Nuances (Residential vs Day College) -->
-            <div class="form-group">
+            <div class="form-group" id="u-step-attendance-group">
               <label>Daily Attendance Status (ഹാജർ നില)</label>
               <div class="att-grid" id="attendance-buttons-container">
                 <button
@@ -3754,6 +4254,12 @@
                   ✗ Absent
                 </button>
               </div>
+            </div>
+
+            <div class="u-step-nav-bar u-step-nav-single" id="u-step-nav-attendance">
+              <button type="button" class="u-step-btn u-step-btn-next" id="u-step-btn-to-hifz" onclick="jumpToUstadhStep('hifz')">
+                അടുത്തത്: ഹിഫ്ള് →
+              </button>
             </div>
 
             <!-- 1. Sabaq with Quick Portion Chips -->
@@ -3819,6 +4325,15 @@
               </select>
             </div>
 
+            <div class="u-step-nav-bar" id="u-step-nav-hifz">
+              <button type="button" class="u-step-btn u-step-btn-back" id="u-step-btn-hifz-back" onclick="jumpToUstadhStep('attendance')">
+                ← മുൻപത്തേത്
+              </button>
+              <button type="button" class="u-step-btn u-step-btn-next" id="u-step-btn-to-homework" onclick="jumpToUstadhStep('homework')">
+                അടുത്തത്: ഹോം &amp; അഖ്‌ലാഖ് →
+              </button>
+            </div>
+
             <!-- 4. Home Revision Target Assignment (വീട്ടിൽ നിന്ന് ഓതേണ്ട ഭാഗം) -->
             <div class="lesson-box" id="sec-home-revision">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
@@ -3841,7 +4356,7 @@
             </div>
 
             <!-- Akhlaq Quick Chips & Score -->
-            <div class="lesson-box">
+            <div class="lesson-box" id="sec-akhlaq">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                 <label style="margin:0;">Akhlaq &amp; Conduct Assessment (സ്വഭാവം &amp; അച്ചടക്കം)</label>
                 <div style="display:flex; align-items:center; gap:8px;">
@@ -3871,6 +4386,15 @@
               <input type="text" id="teacher-note" placeholder="Selected remarks will appear here or type custom notes..." style="margin-top:6px;" />
             </div>
 
+            <div class="u-step-nav-bar" id="u-step-nav-homework">
+              <button type="button" class="u-step-btn u-step-btn-back" id="u-step-btn-hw-back" onclick="jumpToUstadhStep('hifz')">
+                ← മുൻപത്തേത്
+              </button>
+              <button type="button" class="u-step-btn u-step-btn-next" id="u-step-btn-to-preview" onclick="jumpToUstadhStep('preview')">
+                അടുത്തത്: പ്രിവ്യൂ →
+              </button>
+            </div>
+
             <button type="submit" class="btn-primary" id="btn-save-log">
               Submit &amp; Sync Verification
             </button>
@@ -3878,10 +4402,10 @@
         </div>
 
         <!-- Right Column: Active Student Snapshot & Collapsible Student-Only History Drawer -->
-        <div>
+        <div class="ustadh-right-col">
           <div class="card" id="selected-student-snapshot"></div>
 
-          <div class="card">
+          <div class="card" id="u-step-preview-history-card">
             <div
               class="card-header-row"
               id="teacher-history-drawer-header"
@@ -3900,6 +4424,15 @@
               </span>
             </div>
             <div id="teacher-verification-feed" class="hidden" style="max-height:540px; overflow-y:auto; margin-top:12px; padding-top:12px; border-top:1px solid #f1f5f9;"></div>
+          </div>
+
+          <div class="u-step-nav-bar" id="u-step-nav-preview">
+            <button type="button" class="u-step-btn u-step-btn-back" id="u-step-btn-preview-back" onclick="jumpToUstadhStep('homework')">
+              ← മുൻപത്തേത്
+            </button>
+            <button type="submit" form="teacher-verification-form" class="u-step-btn u-step-btn-save" id="u-step-btn-save">
+              വെരിഫിക്കേഷൻ സേവ് ചെയ്യുക
+            </button>
           </div>
         </div>
       </div>
@@ -4515,104 +5048,76 @@
     </section>
 
     <!-- 5. PARENT PROGRESS VIEW -->
-    <section id="view-parent" class="hidden" style="width:100%; max-width:100%; overflow-x:hidden; box-sizing:border-box;">
-      <div class="card">
-        <div class="card-header-row">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div id="p-child-avatar"></div>
-            <div>
-              <h2 class="card-title" style="margin:0;"><span id="p-child-name" style="font-weight:700;">Zaid Mansoor</span></h2>
-              <p class="card-subtitle" id="p-child-meta">Admission ID: STD-101 · Halqa Al-Fajr (Senior)</p>
+    <section id="view-parent" class="hidden" data-parent-tab="today" style="width:100%; max-width:100%; overflow-x:hidden; box-sizing:border-box;">
+      <!-- Compact Child Header -->
+      <div class="card parent-header-card" style="margin-bottom:0.85rem;">
+        <div class="card-header-row" style="margin-bottom:0; padding-bottom:0; border-bottom:none;">
+          <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+            <div id="p-child-avatar" style="flex-shrink:0;"></div>
+            <div style="min-width:0;">
+              <h2 class="card-title" style="margin:0; word-break:break-word;"><span id="p-child-name" style="font-weight:700;">Zaid Mansoor</span></h2>
+              <p class="card-subtitle" id="p-child-meta" style="margin-top:2px;">Admission ID: STD-101 · Halqa Al-Fajr (Senior)</p>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <select id="parent-student-switcher" onchange="handleParentStudentSwitch()" style="width:auto; padding:7px 12px; font-size:0.82rem;"></select>
-            <button type="button" class="btn-secondary" onclick="openReportCardModal(currentParentStudentId)">
+          <div class="parent-header-actions">
+            <select id="parent-student-switcher" onchange="handleParentStudentSwitch()"></select>
+            <button type="button" id="btn-parent-header-print" class="btn-secondary parent-header-print-btn" onclick="openReportCardModal(currentParentStudentId)">
               Print Monthly Report Card
             </button>
           </div>
         </div>
-
-        <!-- Real-Time Campus Transit & Departure Status + Parent Home Revision Sign-Off -->
-        <div id="parent-day-college-cards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:12px; margin-bottom:1.25rem;"></div>
-
-        <div id="parent-summary-strip" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:1.25rem;"></div>
-
-        <h3 style="font-size:0.9rem; font-weight:700; color:var(--primary); margin-bottom:4px;">
-          30-Juz Qur'an Memorization Map
-        </h3>
-        <div class="juz-grid" id="parent-juz-grid"></div>
-        <small style="color:var(--text-muted); display:block; margin-top:8px;">
-          Completed Juz are highlighted in emerald green; current active Juz is highlighted in amber gold.
-        </small>
-
-        <!-- Monthly Hifz & Quality Analytics Visual Card (2-Column Pure SVG Charts) -->
-        <div id="parent-analytics-card" style="margin-top:1.25rem;"></div>
       </div>
 
-      <!-- 4. Parent Quick Actions Bar (Leave/Exam Notification & WhatsApp Ustadh) -->
-      <div class="card" style="margin-bottom:1.5rem; background:#f8fafc; border:1px solid #cbd5e1;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h3 style="font-size:0.88rem; font-weight:700; color:#0f172a; margin:0;">
-              Parent Quick Actions (രക്ഷിതാക്കളുടെ ശ്രദ്ധയ്ക്ക്)
-            </h3>
-            <p style="font-size:0.75rem; color:#64748b; margin:2px 0 0;">Direct communication with campus &amp; Halqa preceptor</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button
-              type="button"
-              class="btn-secondary"
-              style="font-size:0.78rem; padding:7px 12px; background:#ffffff; color:#0f172a; border-color:#cbd5e1;"
-              onclick="toggleParentLeaveForm()"
-            >
-              📅 Notify Tomorrow's Leave / School Exam (അവധി / പരീക്ഷ) ▾
-            </button>
-            <a
-              id="btn-parent-whatsapp-ustadh"
-              href="#"
-              target="_blank"
-              class="btn-secondary"
-              style="font-size:0.78rem; padding:7px 12px; background:#dcfce7; color:#166534; border-color:#86efac; text-decoration:none; display:inline-flex; align-items:center; gap:5px;"
-            >
-              <span>💬 WhatsApp Halqa Ustadh</span>
-            </a>
-          </div>
-        </div>
+      <!-- 4 Compact Switchable Parent Desk Tabs -->
+      <div id="parent-section-tabs" class="parent-tabs-bar no-print" role="tablist" aria-label="Parent Desk Sections">
+        <button type="button" id="p-tab-btn-today" class="parent-tab-btn is-active" role="tab" aria-selected="true" onclick="switchParentTab('today')">
+          <span class="p-tab-ico" aria-hidden="true">📅</span>
+          <span class="p-tab-lbl" id="p-tab-lbl-today">ഇന്ന്</span>
+        </button>
+        <button type="button" id="p-tab-btn-progress" class="parent-tab-btn" role="tab" aria-selected="false" onclick="switchParentTab('progress')">
+          <span class="p-tab-ico" aria-hidden="true">📊</span>
+          <span class="p-tab-lbl" id="p-tab-lbl-progress">പുരോഗതി</span>
+        </button>
+        <button type="button" id="p-tab-btn-notices" class="parent-tab-btn" role="tab" aria-selected="false" onclick="switchParentTab('notices')">
+          <span class="p-tab-ico" aria-hidden="true">📢</span>
+          <span class="p-tab-lbl" id="p-tab-lbl-notices">അഖ്‌ലാഖ് &amp; അറിയിപ്പ്</span>
+        </button>
+        <button type="button" id="p-tab-btn-history" class="parent-tab-btn" role="tab" aria-selected="false" onclick="switchParentTab('history')">
+          <span class="p-tab-ico" aria-hidden="true">🕒</span>
+          <span class="p-tab-lbl" id="p-tab-lbl-history">ചരിത്രം</span>
+        </button>
+      </div>
 
-        <!-- Inline Leave / Exam Notification Form -->
-        <div id="parent-leave-form-container" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1;">
-          <form onsubmit="handleParentSubmitLeave(event)">
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:10px;">
-              <div class="form-group" style="margin:0;">
-                <label for="parent-notice-type" style="font-size:0.74rem;">Notice Category</label>
-                <select id="parent-notice-type" style="padding:6px 10px; font-size:0.78rem;" onchange="handleLeaveTypeChange()">
-                  <option value="School Exam Mode (സ്കൂൾ പരീക്ഷ)">School Exam Mode (സ്കൂൾ പരീക്ഷ)</option>
-                  <option value="Online Slot Reschedule Request (ക്ലാസ് സമയം മാറ്റാൻ)">🕒 Online Slot Reschedule Request (ക്ലാസ് സമയം മാറ്റാൻ)</option>
-                  <option value="Planned Leave / Absence (അവധി)">Planned Leave / Absence (അവധി)</option>
-                  <option value="Sick / Medical Leave (അസുഖം)">Sick / Medical Leave (അസുഖം)</option>
-                  <option value="Late Arrival (വൈകി എത്തും)">Late Arrival (വൈകി എത്തും)</option>
-                </select>
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label for="parent-notice-date" style="font-size:0.74rem;">Effective Date</label>
-                <input type="date" id="parent-notice-date" style="padding:6px 10px; font-size:0.78rem;" required />
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label for="parent-notice-remarks" style="font-size:0.74rem;">Note for Ustadh (കാരണം / വിശദീകരണം)</label>
-                <input type="text" id="parent-notice-remarks" placeholder="e.g. Science Board Exam tomorrow" style="padding:6px 10px; font-size:0.78rem;" required />
-              </div>
-            </div>
-            <div style="display:flex; justify-content:flex-end; gap:8px;">
-              <button type="button" class="btn-secondary" style="font-size:0.75rem; padding:6px 12px;" onclick="toggleParentLeaveForm()">Cancel</button>
-              <button type="submit" class="btn-primary" style="font-size:0.75rem; padding:6px 14px; width:auto; background:#064e3b;">Submit Notification to Ustadh</button>
-            </div>
-          </form>
+      <!-- TAB 1: ഇന്ന് (Today) -->
+      <div data-parent-panel="today">
+        <div class="card" style="margin-bottom:1.25rem;">
+          <!-- Real-Time Campus Transit & Departure Status + Parent Home Revision Sign-Off -->
+          <div id="parent-day-college-cards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;"></div>
         </div>
       </div>
 
-      <div class="two-col-grid">
-        <div class="card">
+      <!-- TAB 2: പുരോഗതി (Progress) -->
+      <div data-parent-panel="progress">
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div id="parent-summary-strip" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:1.25rem;"></div>
+
+          <h3 style="font-size:0.9rem; font-weight:700; color:var(--primary); margin-bottom:4px;">
+            30-Juz Qur'an Memorization Map
+          </h3>
+          <div class="juz-grid" id="parent-juz-grid"></div>
+          <small style="color:var(--text-muted); display:block; margin-top:8px;">
+            Completed Juz are highlighted in emerald green; current active Juz is highlighted in amber gold.
+          </small>
+
+          <!-- Monthly Hifz & Quality Analytics Visual Card (2-Column Pure SVG Charts) -->
+          <div id="parent-analytics-card" style="margin-top:1.25rem;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: അഖ്‌ലാഖ് & അറിയിപ്പ് (Akhlaq & Notices) -->
+      <div data-parent-panel="notices">
+        <!-- Monthly Akhlaq & Official Campus Notices -->
+        <div class="card" style="margin-bottom:1rem;">
           <div class="card-header-row">
             <h3 class="card-title">Monthly Akhlaq &amp; Campus Circulars</h3>
           </div>
@@ -4621,7 +5126,72 @@
           <div id="parent-notices-feed"></div>
         </div>
 
-        <div class="card">
+        <!-- Parent Quick Actions Bar (Leave/Exam Notification & WhatsApp Ustadh) -->
+        <div id="parent-quick-actions-card" class="card" style="margin-bottom:1.5rem; background:#f8fafc; border:1px solid #cbd5e1;">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <h3 style="font-size:0.88rem; font-weight:700; color:#0f172a; margin:0;">
+                Parent Quick Actions (രക്ഷിതാക്കളുടെ ശ്രദ്ധയ്ക്ക്)
+              </h3>
+              <p style="font-size:0.75rem; color:#64748b; margin:2px 0 0;">Direct communication with campus &amp; Halqa preceptor</p>
+            </div>
+            <div class="parent-quick-actions-btns">
+              <button
+                type="button"
+                id="btn-parent-leave-toggle"
+                class="btn-secondary parent-quick-action-btn"
+                style="background:#ffffff; color:#0f172a; border-color:#cbd5e1;"
+                onclick="toggleParentLeaveForm()"
+              >
+                📅 Notify Tomorrow's Leave / School Exam (അവധി / പരീക്ഷ) ▾
+              </button>
+              <a
+                id="btn-parent-whatsapp-ustadh"
+                href="#"
+                target="_blank"
+                class="btn-secondary parent-quick-action-btn"
+                style="background:#dcfce7; color:#166534; border-color:#86efac; text-decoration:none;"
+              >
+                <span>💬 WhatsApp Halqa Ustadh</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Inline Leave / Exam Notification Form -->
+          <div id="parent-leave-form-container" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1;">
+            <form onsubmit="handleParentSubmitLeave(event)">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:10px;">
+                <div class="form-group" style="margin:0;">
+                  <label for="parent-notice-type" style="font-size:0.74rem;">Notice Category</label>
+                  <select id="parent-notice-type" style="padding:6px 10px; font-size:0.78rem;" onchange="handleLeaveTypeChange()">
+                    <option value="School Exam Mode (സ്കൂൾ പരീക്ഷ)">School Exam Mode (സ്കൂൾ പരീക്ഷ)</option>
+                    <option value="Online Slot Reschedule Request (ക്ലാസ് സമയം മാറ്റാൻ)">🕒 Online Slot Reschedule Request (ക്ലാസ് സമയം മാറ്റാൻ)</option>
+                    <option value="Planned Leave / Absence (അവധി)">Planned Leave / Absence (അവധി)</option>
+                    <option value="Sick / Medical Leave (അസുഖം)">Sick / Medical Leave (അസുഖം)</option>
+                    <option value="Late Arrival (വൈകി എത്തും)">Late Arrival (വൈകി എത്തും)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label for="parent-notice-date" style="font-size:0.74rem;">Effective Date</label>
+                  <input type="date" id="parent-notice-date" style="padding:6px 10px; font-size:0.78rem;" required />
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label for="parent-notice-remarks" style="font-size:0.74rem;">Note for Ustadh (കാരണം / വിശദീകരണം)</label>
+                  <input type="text" id="parent-notice-remarks" placeholder="e.g. Science Board Exam tomorrow" style="padding:6px 10px; font-size:0.78rem;" required />
+                </div>
+              </div>
+              <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" style="font-size:0.75rem; padding:6px 12px; width:auto;" onclick="toggleParentLeaveForm()">Cancel</button>
+                <button type="submit" class="btn-primary" style="font-size:0.75rem; padding:6px 14px; width:auto; background:#064e3b;">Submit Notification to Ustadh</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ചരിത്രം (History) -->
+      <div data-parent-panel="history">
+        <div class="card" style="margin-bottom:1.5rem;">
           <div
             class="card-header-row"
             onclick="toggleParentVerificationFeed()"
@@ -4635,11 +5205,16 @@
               </h3>
               <p class="card-subtitle" style="font-size:0.73rem;">Tap to view daily session logs, Sabaq grades &amp; home sign-offs</p>
             </div>
-            <span id="parent-feed-count-badge" class="tag" style="background:#f1f5f9; color:#475569; font-size:0.72rem; padding:2px 8px;">
+            <span id="parent-feed-count-badge" class="tag" style="background:#f1f5f9; color:#475569; font-size:0.72rem; padding:2px 8px; white-space:nowrap;">
               0 Sessions
             </span>
           </div>
           <div id="parent-feed"></div>
+          <div class="parent-history-print-wrap no-print">
+            <button type="button" id="btn-parent-history-print" class="btn-secondary" style="width:auto; padding:9px 14px; font-size:0.8rem;" onclick="openReportCardModal(currentParentStudentId)">
+              🖨️ <span id="lbl-parent-history-print">പ്രതിമാസ റിപ്പോർട്ട് കാർഡ് പ്രിന്റ് ചെയ്യുക</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -5246,6 +5821,83 @@
         </svg>
       </span>
       <span class="p-bottom-nav-label" id="p-bnav-lbl-settings">ക്രമീകരണം</span>
+    </button>
+  </nav>
+
+  <!-- MOBILE-FIRST USTADH DESK 4-STEP BOTTOM NAVIGATION BAR -->
+  <nav id="ustadh-bottom-nav" class="ustadh-bottom-nav no-print" role="tablist" aria-label="Ustadh Desk Step Navigation">
+    <button
+      type="button"
+      id="u-bnav-attendance"
+      class="u-bottom-nav-btn is-active"
+      role="tab"
+      aria-selected="true"
+      aria-label="Attendance and Shift"
+      onclick="jumpToUstadhStep('attendance')"
+    >
+      <span class="u-bottom-nav-icon-pill" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span id="u-bnav-attendance-badge" class="u-bottom-nav-badge is-zero">0</span>
+      </span>
+      <span class="u-bottom-nav-label" id="u-bnav-lbl-attendance">ഹാജർ &amp; ഷിഫ്റ്റ്</span>
+    </button>
+
+    <button
+      type="button"
+      id="u-bnav-hifz"
+      class="u-bottom-nav-btn"
+      role="tab"
+      aria-selected="false"
+      aria-label="Hifz Sabaq Sabqi Manzil"
+      onclick="jumpToUstadhStep('hifz')"
+    >
+      <span class="u-bottom-nav-icon-pill" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span id="u-bnav-hifz-badge" class="u-bottom-nav-badge is-zero">0</span>
+      </span>
+      <span class="u-bottom-nav-label" id="u-bnav-lbl-hifz">ഹിഫ്ള്</span>
+    </button>
+
+    <button
+      type="button"
+      id="u-bnav-homework"
+      class="u-bottom-nav-btn"
+      role="tab"
+      aria-selected="false"
+      aria-label="Homework and Akhlaq"
+      onclick="jumpToUstadhStep('homework')"
+    >
+      <span class="u-bottom-nav-icon-pill" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"></path>
+        </svg>
+        <span id="u-bnav-homework-badge" class="u-bottom-nav-badge is-zero">0</span>
+      </span>
+      <span class="u-bottom-nav-label" id="u-bnav-lbl-homework">ഹോം &amp; അഖ്‌ലാഖ്</span>
+    </button>
+
+    <button
+      type="button"
+      id="u-bnav-preview"
+      class="u-bottom-nav-btn"
+      role="tab"
+      aria-selected="false"
+      aria-label="Preview and History"
+      onclick="jumpToUstadhStep('preview')"
+    >
+      <span class="u-bottom-nav-icon-pill" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 15"></polyline>
+        </svg>
+      </span>
+      <span class="u-bottom-nav-label" id="u-bnav-lbl-preview">പ്രിവ്യൂ</span>
     </button>
   </nav>
 
@@ -8498,6 +9150,12 @@
       if (typeof syncPrincipalBottomNavUI === "function") {
         syncPrincipalBottomNavUI();
       }
+      if (typeof syncUstadhBottomNavUI === "function") {
+        syncUstadhBottomNavUI();
+      }
+      if (typeof syncParentTabsUI === "function") {
+        syncParentTabsUI();
+      }
       if (window.showToast) {
         const label = appLanguage === "en" ? "English" : "മലയാളം";
         window.showToast(t(`App language updated to ${label}`, `ഭാഷ മാറ്റി: ${label}`));
@@ -11478,6 +12136,9 @@
 
       if (typeof syncPrincipalBottomNavUI === "function") {
         syncPrincipalBottomNavUI();
+      }
+      if (typeof syncUstadhBottomNavUI === "function") {
+        syncUstadhBottomNavUI();
       }
 
       persistActiveNavigationState();
@@ -15361,6 +16022,9 @@
       if (typeof syncPrincipalBottomNavUI === "function") {
         syncPrincipalBottomNavUI();
       }
+      if (typeof syncUstadhBottomNavUI === "function") {
+        syncUstadhBottomNavUI();
+      }
     }
 
     function syncPrincipalBottomNavUI() {
@@ -15408,6 +16072,183 @@
         bnavBadge.innerText = String(countNum);
         bnavBadge.classList.toggle("is-zero", countNum <= 0);
       }
+    }
+
+    let activeUstadhBottomStep = "attendance";
+    let ustadhBottomNavListenersAttached = false;
+    let ustadhSaveBtnObserverAttached = false;
+
+    window.jumpToUstadhStep = function(stepKey) {
+      const validSteps = ["attendance", "hifz", "homework", "preview"];
+      activeUstadhBottomStep = validSteps.includes(stepKey) ? stepKey : "attendance";
+      if (currentActiveView !== "teacher" && typeof window.switchWorkspace === "function") {
+        window.switchWorkspace("teacher");
+      }
+      syncUstadhBottomNavUI();
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    };
+
+    function syncUstadhBottomNavUI() {
+      const showUstadhNav = Boolean(currentUser && currentActiveView === "teacher");
+      document.body.classList.toggle("has-ustadh-bottom-nav", showUstadhNav);
+      if (!showUstadhNav) return;
+
+      const teacherView = document.getElementById("view-teacher");
+      if (teacherView) {
+        teacherView.setAttribute("data-ustadh-step", activeUstadhBottomStep || "attendance");
+      }
+
+      if (!ustadhBottomNavListenersAttached) {
+        ustadhBottomNavListenersAttached = true;
+        ["sabaq-target", "sabqi-target", "manzil-target", "home-revision-target"].forEach((id) => {
+          const inp = document.getElementById(id);
+          if (inp) {
+            inp.addEventListener("input", syncUstadhBottomNavBadges);
+            inp.addEventListener("change", syncUstadhBottomNavBadges);
+          }
+        });
+        if (teacherView) {
+          teacherView.addEventListener("click", (ev) => {
+            if (ev.target && ev.target.closest(".portion-chip, .att-btn")) {
+              setTimeout(syncUstadhBottomNavBadges, 40);
+            }
+          });
+        }
+      }
+
+      if (!ustadhSaveBtnObserverAttached && typeof MutationObserver !== "undefined") {
+        const origSaveBtn = document.getElementById("btn-save-log");
+        const stepSaveBtn = document.getElementById("u-step-btn-save");
+        if (origSaveBtn && stepSaveBtn) {
+          ustadhSaveBtnObserverAttached = true;
+          const observer = new MutationObserver(() => {
+            stepSaveBtn.disabled = Boolean(origSaveBtn.disabled);
+            const isEnNow = typeof appLanguage !== "undefined" && appLanguage === "en";
+            if (origSaveBtn.disabled) {
+              stepSaveBtn.innerText = isEnNow ? "Saving Verification..." : "വിവരങ്ങൾ സേവ് ചെയ്യുന്നു...";
+            } else {
+              stepSaveBtn.innerText = isEnNow ? "Save Verification" : "വെരിഫിക്കേഷൻ സേവ് ചെയ്യുക";
+            }
+          });
+          observer.observe(origSaveBtn, { attributes: true, attributeFilter: ["disabled"] });
+        }
+      }
+
+      ["attendance", "hifz", "homework", "preview"].forEach((key) => {
+        const btn = document.getElementById("u-bnav-" + key);
+        if (!btn) return;
+        const isAct = key === activeUstadhBottomStep;
+        btn.classList.toggle("is-active", isAct);
+        btn.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+
+      const isEn = typeof appLanguage !== "undefined" && appLanguage === "en";
+      const labels = {
+        "u-bnav-lbl-attendance": isEn ? "Attendance" : "ഹാജർ & ഷിഫ്റ്റ്",
+        "u-bnav-lbl-hifz": isEn ? "Hifz" : "ഹിഫ്ള്",
+        "u-bnav-lbl-homework": isEn ? "Home & Akhlaq" : "ഹോം & അഖ്‌ലാഖ്",
+        "u-bnav-lbl-preview": isEn ? "Preview" : "പ്രിവ്യൂ",
+        "u-step-btn-to-hifz": isEn ? "Next: Hifz →" : "അടുത്തത്: ഹിഫ്ള് →",
+        "u-step-btn-hifz-back": isEn ? "← Back" : "← മുൻപത്തേത്",
+        "u-step-btn-to-homework": isEn ? "Next: Home & Akhlaq →" : "അടുത്തത്: ഹോം & അഖ്‌ലാഖ് →",
+        "u-step-btn-hw-back": isEn ? "← Back" : "← മുൻപത്തേത്",
+        "u-step-btn-to-preview": isEn ? "Next: Preview →" : "അടുത്തത്: പ്രിവ്യൂ →",
+        "u-step-btn-preview-back": isEn ? "← Back" : "← മുൻപത്തേത്"
+      };
+      Object.keys(labels).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = labels[id];
+      });
+      const stepSaveBtn = document.getElementById("u-step-btn-save");
+      const origSaveBtn = document.getElementById("btn-save-log");
+      if (stepSaveBtn && (!origSaveBtn || !origSaveBtn.disabled)) {
+        stepSaveBtn.innerText = isEn ? "Save Verification" : "വെരിഫിക്കേഷൻ സേവ് ചെയ്യുക";
+      }
+
+      syncUstadhBottomNavBadges();
+    }
+
+    function syncUstadhBottomNavBadges() {
+      // Read-only pending alert count from existing globalParentAlerts (never alters existing badge logic)
+      const attBadge = document.getElementById("u-bnav-attendance-badge");
+      if (attBadge) {
+        const openAlerts = Array.isArray(globalParentAlerts)
+          ? globalParentAlerts.filter((a) => a && a.status === "open").length
+          : 0;
+        attBadge.innerText = openAlerts > 9 ? "9+" : String(openAlerts);
+        attBadge.classList.toggle("is-zero", openAlerts <= 0);
+      }
+
+      const skipMissing =
+        typeof currentAttendance === "string" &&
+        (currentAttendance === "Absent" || currentAttendance.indexOf("Sick") !== -1);
+
+      const hifzBadge = document.getElementById("u-bnav-hifz-badge");
+      if (hifzBadge) {
+        let missingHifz = 0;
+        if (!skipMissing) {
+          ["sabaq-target", "sabqi-target", "manzil-target"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && !String(el.value || "").trim()) missingHifz++;
+          });
+        }
+        hifzBadge.innerText = String(missingHifz);
+        hifzBadge.classList.toggle("is-zero", missingHifz <= 0);
+      }
+
+      const hwBadge = document.getElementById("u-bnav-homework-badge");
+      if (hwBadge) {
+        const hwEl = document.getElementById("home-revision-target");
+        const missingHw = !skipMissing && hwEl && !String(hwEl.value || "").trim() ? 1 : 0;
+        hwBadge.innerText = String(missingHw);
+        hwBadge.classList.toggle("is-zero", missingHw <= 0);
+      }
+    }
+
+    let activeParentDeskTab = "today";
+
+    window.switchParentTab = function(tabKey) {
+      const valid = ["today", "progress", "notices", "history"];
+      activeParentDeskTab = valid.includes(tabKey) ? tabKey : "today";
+      syncParentTabsUI();
+      if (activeParentDeskTab === "history") {
+        const feed = document.getElementById("parent-feed");
+        const icon = document.getElementById("parent-feed-toggle-icon");
+        if (feed && feed.classList.contains("hidden")) {
+          feed.classList.remove("hidden");
+          if (icon) icon.style.transform = "rotate(0deg)";
+        }
+      }
+    };
+
+    function syncParentTabsUI() {
+      const parentView = document.getElementById("view-parent");
+      if (parentView) {
+        parentView.setAttribute("data-parent-tab", activeParentDeskTab || "today");
+      }
+      ["today", "progress", "notices", "history"].forEach((key) => {
+        const btn = document.getElementById("p-tab-btn-" + key);
+        if (!btn) return;
+        const isAct = key === activeParentDeskTab;
+        btn.classList.toggle("is-active", isAct);
+        btn.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+      const isEn = typeof appLanguage !== "undefined" && appLanguage === "en";
+      const labels = {
+        "p-tab-lbl-today": isEn ? "Today" : "ഇന്ന്",
+        "p-tab-lbl-progress": isEn ? "Progress" : "പുരോഗതി",
+        "p-tab-lbl-notices": isEn ? "Akhlaq & Notices" : "അഖ്‌ലാഖ് & അറിയിപ്പ്",
+        "p-tab-lbl-history": isEn ? "History" : "ചരിത്രം",
+        "lbl-parent-history-print": isEn ? "Print Monthly Report Card" : "പ്രതിമാസ റിപ്പോർട്ട് കാർഡ് പ്രിന്റ് ചെയ്യുക"
+      };
+      Object.keys(labels).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = labels[id];
+      });
     }
 
     // Show ONLY Portal Sign In View (Initial View Lock)
@@ -17784,7 +18625,7 @@
                 </span>
               </div>
               <div style="font-size:0.96rem; font-weight:800; color:#78350f; margin-bottom:6px;">
-                ${depTime ? t(`Left campus at ${depTime}`, `ക്യാമ്പസിൽ നിന്ന് ഇറങ്ങിയത്: ${depTime}`) : t("In Daytime Hifz Session at Madrasa Campus", "മദ്രസ ക്യാമ്പസിൽ ഹിഫ്ള് പഠനത്തിലാണ്")}
+                ${depTime ? t("Safely Departed from Campus", "വിദ്യാർത്ഥി സുരക്ഷിതമായി പുറപ്പെട്ടു") : t("In Daytime Hifz Session at Madrasa Campus", "മദ്രസ ക്യാമ്പസിൽ ഹിഫ്ള് പഠനത്തിലാണ്")}
               </div>
               <div style="font-size:0.78rem; color:#92400e; line-height:1.5;">
                 <div><strong>${t("Commute / Bus Mode:", "യാത്രാ രീതി:")}</strong> ${commute}</div>
@@ -18151,6 +18992,9 @@
             })
             .join("");
         }
+      }
+      if (typeof syncParentTabsUI === "function") {
+        syncParentTabsUI();
       }
     }
 
