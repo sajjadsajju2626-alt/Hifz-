@@ -23,7 +23,7 @@ try {
   dbInstance = initializeFirestore(
     app,
     {
-      experimentalForceLongPolling: true,
+      experimentalAutoDetectLongPolling: true,
       ignoreUndefinedProperties: true,
     },
     firebaseConfig.firestoreDatabaseId
@@ -115,7 +115,13 @@ async function testConnection() {
       new Promise((_, reject) => setTimeout(() => reject(new Error('the client is offline (timeout)')), 8000)),
     ]);
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
+    const msg = error instanceof Error ? error.message : String(error ?? '');
+    const code =
+      error && typeof error === 'object' && 'code' in error ? String((error as { code?: unknown }).code) : '';
+    if (code === 'permission-denied' || msg.includes('Missing or insufficient permissions')) {
+      return;
+    }
+    if (msg.includes('the client is offline') || code === 'unavailable' || msg.includes('unavailable')) {
       const restOk = await checkFirestoreRestHealth();
       if (restOk === true) {
         return;

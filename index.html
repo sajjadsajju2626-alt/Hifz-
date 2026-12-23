@@ -62,8 +62,7 @@
       db = initializeFirestore(
         app,
         {
-          experimentalForceLongPolling: true,
-          useFetchStreams: false,
+          experimentalAutoDetectLongPolling: true,
           ignoreUndefinedProperties: true
         },
         firebaseConfig.firestoreDatabaseId
@@ -120,7 +119,12 @@
         ]);
       } catch (error) {
         const msg = error instanceof Error ? error.message : String(error || "");
-        if (msg.includes("the client is offline")) {
+        const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+        if (code === "permission-denied" || msg.includes("Missing or insufficient permissions")) {
+          // Rules actively responded from server — Firestore backend is reachable
+          return;
+        }
+        if (msg.includes("the client is offline") || code === "unavailable" || msg.includes("unavailable")) {
           const restOk = await checkFirestoreRestConfigHealth();
           if (restOk === true) {
             // Firebase project/database config is verified reachable via REST; skip false-positive config error
@@ -2597,6 +2601,129 @@
       background: #b91c1c;
     }
 
+    .demo-bar-mode-select {
+      background: rgba(255, 255, 255, 0.96);
+      color: #064e3b;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 100%;
+      box-sizing: border-box;
+      line-height: 1.25;
+      min-height: 30px;
+    }
+
+    .demo-bar-mode-select:focus-visible {
+      outline: 2px solid #fde68a;
+      outline-offset: 1px;
+    }
+
+    .demo-study-mode-card {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .demo-study-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .demo-study-mode-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 10px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      box-sizing: border-box;
+    }
+
+    .demo-study-mode-btn:hover {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+
+    .demo-study-mode-btn.is-active {
+      background: #043927;
+      color: #ffffff;
+      border-color: #064e3b;
+      box-shadow: 0 2px 8px rgba(4, 57, 39, 0.22);
+    }
+
+    .demo-study-mode-btn .dsm-ico {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 640px) {
+      .demo-study-mode-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .demo-bar-mode-select {
+        grid-column: 1 / -1;
+        width: 100%;
+        font-size: 0.74rem;
+        padding: 7px 10px;
+      }
+      .demo-switcher-btn-exit {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+      #demo-bar-btn-parent {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (orientation: landscape) and (max-width: 960px) and (max-height: 540px) {
+      .demo-switcher-inner {
+        flex-wrap: wrap !important;
+        row-gap: 4px !important;
+      }
+      .demo-switcher-actions {
+        flex: 1 1 auto !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-end !important;
+        gap: 4px !important;
+      }
+      .demo-bar-mode-select {
+        font-size: 0.62rem;
+        padding: 3px 6px;
+        min-height: 24px;
+        flex: 0 1 168px;
+        max-width: 180px;
+      }
+      .demo-switcher-btn,
+      .demo-switcher-btn-exit {
+        flex: 0 0 auto !important;
+        font-size: 0.61rem !important;
+        padding: 4px 7px !important;
+      }
+    }
+
     .auth-demo-divider {
       display: flex;
       align-items: center;
@@ -3101,22 +3228,29 @@
       }
 
       .demo-switcher-bar {
-        padding: 6px 12px;
+        padding: 8px 14px;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
       }
 
       .demo-switcher-inner {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
       }
 
       .demo-switcher-meta {
         flex: 0 1 auto;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         align-items: center;
         gap: 6px;
         min-width: 0;
+        max-width: 100%;
       }
 
       .demo-switcher-badge {
@@ -3134,18 +3268,22 @@
 
       .demo-switcher-actions {
         display: flex;
-        flex-wrap: nowrap;
-        flex: 0 0 auto;
+        flex-wrap: wrap;
+        flex: 0 1 auto;
         align-items: center;
-        gap: 5px;
+        justify-content: flex-end;
+        gap: 6px;
+        min-width: 0;
+        max-width: 100%;
       }
 
       .demo-switcher-btn,
       .demo-switcher-btn-exit {
-        padding: 5px 8px;
+        padding: 5px 9px;
         font-size: 0.69rem;
         white-space: nowrap;
         line-height: 1.2;
+        max-width: 100%;
       }
 
       body.has-principal-bottom-nav .principal-header-bar {
@@ -4210,6 +4348,16 @@
         >
           👨‍👩‍👦 Parent Desk
         </button>
+        <select
+          id="demo-bar-study-mode-select"
+          class="demo-bar-mode-select"
+          aria-label="ഡെമോ പഠന മോഡ്"
+          onchange="setDemoStudyMode(this.value)"
+        >
+          <option value="day">🚌 ഡേ മദ്രസ / ഷിഫ്റ്റ് മോഡ്</option>
+          <option value="residential">🏠 റെസിഡൻഷ്യൽ ക്യാമ്പസ് മോഡ്</option>
+          <option value="online">🌐 ഓൺലൈൻ ഹിഫ്ള് മോഡ്</option>
+        </select>
         <button
           type="button"
           id="demo-bar-btn-exit"
@@ -4854,11 +5002,11 @@
             <div class="lesson-box" id="sec-akhlaq">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                 <label style="margin:0;">Akhlaq &amp; Conduct Assessment (സ്വഭാവം &amp; അച്ചടക്കം)</label>
-                <div style="display:flex; align-items:center; gap:8px;">
+                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; max-width:100%; padding-right:2px;">
                   <span id="akhlaq-delta-badge" class="tag tag-mumtaz" style="font-size:0.72rem; padding:2px 8px;">
                     Conduct: Exemplary
                   </span>
-                  <button type="button" onclick="resetAkhlaqSession()" style="background:none; border:none; font-size:0.74rem; color:var(--text-muted); text-decoration:underline; cursor:pointer;">Reset</button>
+                  <button type="button" class="shrink-0" onclick="resetAkhlaqSession()" style="background:none; border:none; font-size:0.74rem; color:var(--text-muted); text-decoration:underline; cursor:pointer; flex-shrink:0; white-space:nowrap; padding:3px 6px;">Reset</button>
                 </div>
               </div>
 
@@ -5310,7 +5458,54 @@
               <form onsubmit="handleSaveSettings(event)" style="width:100%; max-width:100%; box-sizing:border-box;">
                 <div class="form-group settings-toggle-card" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                   <span id="lbl-cfg-campus-mode-prefix" style="font-size:0.82rem; font-weight:700; color:#334155; min-width:0;">Active Campus Mode:</span>
-                  <span id="cfg-mode-status-text" class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #6ee7b7; font-size:0.8rem; font-weight:800; padding:5px 12px; border-radius:99px; max-width:100%; white-space:normal; word-break:break-word; text-align:center;">🚌 Day College / Day Madrasa</span>
+                  <span id="cfg-mode-status-text" class="badge" style="background:#ecfdf5; color:#065f46; border:1px solid #6ee7b7; font-size:0.8rem; font-weight:800; padding:5px 12px; border-radius:99px; max-width:100%; white-space:normal; word-break:break-word; text-align:center;">🚌 ഡേ മദ്രസ / ഷിഫ്റ്റ് മോഡ്</span>
+                </div>
+
+                <!-- Demo Sandbox Only: Exact 3-Option Campus / Study Mode Switcher -->
+                <div id="demo-study-mode-settings-card" class="demo-study-mode-card hidden">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span style="font-size:0.82rem; font-weight:800; color:#064e3b;">
+                      🧪 ഡെമോ ക്യാമ്പസ് / പഠന മോഡ് മാറ്റുക
+                    </span>
+                    <span style="font-size:0.68rem; font-weight:700; color:#047857; background:#dcfce7; border:1px solid #86efac; padding:2px 8px; border-radius:999px;">
+                      Demo Sandbox Only
+                    </span>
+                  </div>
+                  <div class="demo-study-mode-grid" role="group" aria-label="ഡെമോ ക്യാമ്പസ് മോഡ്">
+                    <button
+                      type="button"
+                      id="demo-mode-btn-day"
+                      class="demo-study-mode-btn is-active"
+                      aria-pressed="true"
+                      onclick="setDemoStudyMode('day')"
+                    >
+                      <span class="dsm-ico" aria-hidden="true">🚌</span>
+                      <span>ഡേ മദ്രസ / ഷിഫ്റ്റ് മോഡ്</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="demo-mode-btn-residential"
+                      class="demo-study-mode-btn"
+                      aria-pressed="false"
+                      onclick="setDemoStudyMode('residential')"
+                    >
+                      <span class="dsm-ico" aria-hidden="true">🏠</span>
+                      <span>റെസിഡൻഷ്യൽ ക്യാമ്പസ് മോഡ്</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="demo-mode-btn-online"
+                      class="demo-study-mode-btn"
+                      aria-pressed="false"
+                      onclick="setDemoStudyMode('online')"
+                    >
+                      <span class="dsm-ico" aria-hidden="true">🌐</span>
+                      <span>ഓൺലൈൻ ഹിഫ്ള് മോഡ്</span>
+                    </button>
+                  </div>
+                  <small style="display:block; margin-top:7px; font-size:0.71rem; color:#047857;">
+                    സാൻഡ്‌ബോക്സിൽ മാത്രം ബാധകം — ഹെഡർ ബാഡ്ജ്, ഉസ്താദ് ഡെസ്ക്, രക്ഷിതാക്കളുടെ ഡെസ്ക് എന്നിവ തൽക്ഷണം അപ്‌ഡേറ്റ് ആകും.
+                  </small>
                 </div>
 
                 <!-- 1. Residential Mode: 5-Time Jama'at Salah Tracking Toggle Card -->
@@ -7797,7 +7992,12 @@
     let preDemoLiveSnapshot = null;
     let preDemoMadrasaId = null;
     let preDemoCustomTraitsSnapshot = null;
+    let preDemoCampusMode = null;
     let activeDemoPreviewDesk = "principal";
+
+    function normalizeDemoStudyMode(mode) {
+      return mode === "residential" ? "residential" : mode === "online" ? "online" : "day";
+    }
 
     function createInitialDemoState(initialRole) {
       return {
@@ -7807,6 +8007,8 @@
         activeView: initialRole === "teacher" ? "teacher" : initialRole === "parent" ? "parent" : "principal",
         subTab: "portfolios",
         parentStudentId: "STD-101",
+        studyMode: "day",
+        campusMode: "day",
         campusName: t("Hifz Institution (Demo)", "ഹിഫ്ള് സ്ഥാപനം (ഡെമോ)"),
         campusLocation: t("Hifz Tracker Portal (Demo)", "ഹിഫ്ള് ട്രാക്കർ പോർട്ടൽ (ഡെമോ)"),
         academicTerm: "1448 AH · Rabi Al-Thani Term",
@@ -7869,6 +8071,9 @@
       }
       demoState.subTab = currentActivePrincipalTab || "portfolios";
       demoState.parentStudentId = currentParentStudentId || "STD-101";
+      const safeDemoMode = normalizeDemoStudyMode(campusMode || demoState.studyMode || demoState.campusMode || "day");
+      demoState.studyMode = safeDemoMode;
+      demoState.campusMode = safeDemoMode;
       demoState.campusName = demoSandboxCampusName || demoState.campusName || "";
       demoState.campusLocation = demoSandboxCampusLocation || demoState.campusLocation || "";
       demoState.academicTerm = demoSandboxAcademicTerm || demoState.academicTerm || "1448 AH · Rabi Al-Thani Term";
@@ -7895,6 +8100,10 @@
       customTraits = JSON.parse(JSON.stringify(Array.isArray(stateObj.customTraits) ? stateObj.customTraits : DEFAULT_TRAITS));
       removedDefaultTraits = JSON.parse(JSON.stringify(Array.isArray(stateObj.removedDefaultTraits) ? stateObj.removedDefaultTraits : []));
       currentParentStudentId = stateObj.parentStudentId || (globalStudents[0] ? globalStudents[0].studentId : "STD-101");
+      campusMode = normalizeDemoStudyMode(stateObj.studyMode || stateObj.campusMode || "day");
+      if (campusMode === "day") {
+        enableShiftTransitTracking = true;
+      }
       demoSandboxCampusName = stateObj.campusName || "";
       demoSandboxCampusLocation = stateObj.campusLocation || "";
       demoSandboxAcademicTerm = stateObj.academicTerm || "1448 AH · Rabi Al-Thani Term";
@@ -8419,12 +8628,12 @@
     function getCampusModeDisplayLabel(mode) {
       const m = mode || campusMode;
       if (m === "online") {
-        return t("🌐 Online Hifz Academy", "🌐 ഓൺലൈൻ ഹിഫ്ള് അക്കാദമി");
+        return t("🌐 Online Hifz Mode", "🌐 ഓൺലൈൻ ഹിഫ്ള് മോഡ്");
       }
       if (m === "residential") {
-        return t("🏠 Residential Campus", "🏠 റെസിഡൻഷ്യൽ ക്യാമ്പസ്");
+        return t("🏠 Residential Campus Mode", "🏠 റെസിഡൻഷ്യൽ ക്യാമ്പസ് മോഡ്");
       }
-      return t("🚌 Day Madrasa", "🚌 ഡേ മദ്രസ");
+      return t("🚌 Day Madrasa / Shift Mode", "🚌 ഡേ മദ്രസ / ഷിഫ്റ്റ് മോഡ്");
     }
 
     function updateCampusBadgeUI() {
@@ -8504,10 +8713,17 @@
         onlineControls.classList.toggle("hidden", campusMode !== "online" || !enableOnlineFeatures);
       }
       if (homeRevSec) {
-        homeRevSec.classList.toggle("hidden", campusMode === "residential");
+        homeRevSec.classList.toggle("hidden", !isDemoSandbox && campusMode === "residential");
+      }
+      const transitCardEl = document.getElementById("u-step-transit-card");
+      if (transitCardEl) {
+        transitCardEl.classList.toggle("hidden", campusMode !== "day");
       }
       if (homeVerifiedPill && campusMode === "residential") {
         homeVerifiedPill.classList.add("hidden");
+      }
+      if (typeof syncDemoStudyModeUI === "function") {
+        syncDemoStudyModeUI();
       }
 
       // Attendance button conditional rendering
@@ -9369,9 +9585,9 @@
           bi: "Active Campus Mode:"
         },
         "cfg-mode-status-text": {
-          en: campusMode === "online" ? "🌐 Online Hifz Academy" : isDayMode ? "🚌 Day College / Day Madrasa" : "🏠 Residential Campus",
-          ml: campusMode === "online" ? "🌐 ഓൺലൈൻ ഹിഫ്ള് അക്കാദമി" : isDayMode ? "🚌 ഡേ കോളേജ് / ഡേ മദ്രസ" : "🏠 റെസിഡൻഷ്യൽ ക്യാമ്പസ്",
-          bi: campusMode === "online" ? "🌐 Online Hifz Academy (ഓൺലൈൻ ഹിഫ്ള് അക്കാദമി)" : isDayMode ? "🚌 Day College / Day Madrasa" : "🏠 Residential Campus"
+          en: campusMode === "online" ? "🌐 Online Hifz Mode" : isDayMode ? "🚌 Day Madrasa / Shift Mode" : "🏠 Residential Campus Mode",
+          ml: campusMode === "online" ? "🌐 ഓൺലൈൻ ഹിഫ്ള് മോഡ്" : isDayMode ? "🚌 ഡേ മദ്രസ / ഷിഫ്റ്റ് മോഡ്" : "🏠 റെസിഡൻഷ്യൽ ക്യാമ്പസ് മോഡ്",
+          bi: campusMode === "online" ? "🌐 Online Hifz Mode (ഓൺലൈൻ ഹിഫ്ള് മോഡ്)" : isDayMode ? "🚌 Day Madrasa / Shift Mode" : "🏠 Residential Campus Mode"
         },
         "opt-cfg-mode-day": {
           en: "Day College / Day Madrasa",
@@ -10871,7 +11087,7 @@
 
       const homeRevSec = document.getElementById("sec-home-revision");
       if (homeRevSec) {
-        homeRevSec.classList.toggle("hidden", campusMode !== "day" || isExempt);
+        homeRevSec.classList.toggle("hidden", (!isDemoSandbox && campusMode !== "day") || isExempt);
       }
 
       const sabaqInp = document.getElementById("sabaq-target");
@@ -15991,6 +16207,7 @@
       // Preserve pre-demo live context strictly in memory so live localStorage/sessionStorage keys stay untouched
       if (!isDemoSandbox) {
         preDemoMadrasaId = currentMadrasaId || deviceMadrasaId || "";
+        preDemoCampusMode = campusMode || "day";
         preDemoCustomTraitsSnapshot = {
           customTraits: JSON.parse(JSON.stringify(customTraits || [])),
           removedDefaultTraits: JSON.parse(JSON.stringify(removedDefaultTraits || []))
@@ -16025,6 +16242,58 @@
       }
     };
 
+    function syncDemoStudyModeUI() {
+      const card = document.getElementById("demo-study-mode-settings-card");
+      const barSel = document.getElementById("demo-bar-study-mode-select");
+      const activeMode = normalizeDemoStudyMode(
+        (isDemoSandbox && demoState && (demoState.studyMode || demoState.campusMode)) || campusMode || "day"
+      );
+
+      if (card) {
+        card.classList.toggle("hidden", !isDemoSandbox);
+      }
+      if (barSel) {
+        barSel.value = activeMode;
+        barSel.classList.toggle("hidden", !isDemoSandbox);
+      }
+      ["day", "residential", "online"].forEach((m) => {
+        const btn = document.getElementById("demo-mode-btn-" + m);
+        if (!btn) return;
+        const isAct = m === activeMode;
+        btn.classList.toggle("is-active", isAct);
+        btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+      });
+    }
+
+    window.setDemoStudyMode = function(mode) {
+      if (!isDemoSandbox) return;
+      const normalized = normalizeDemoStudyMode(mode);
+      campusMode = normalized;
+      if (normalized === "day") {
+        enableShiftTransitTracking = true;
+      }
+      if (!demoState || !demoState.active) {
+        demoState = createInitialDemoState(activeDemoPreviewDesk || (currentUser && currentUser.role) || "principal");
+        window.demoState = demoState;
+      }
+      demoState.studyMode = normalized;
+      demoState.campusMode = normalized;
+      demoState.updatedAt = Date.now();
+      persistDemoState();
+
+      dailyAkhlaqTags = [...getDefaultPositiveTraitLabels()];
+      applyCampusModeUI();
+      syncDemoStudyModeUI();
+      if (typeof syncUstadhBottomNavUI === "function") {
+        syncUstadhBottomNavUI();
+      }
+      renderAllViews();
+
+      if (window.showToast) {
+        window.showToast(getCampusModeDisplayLabel(normalized) + " (Demo Sandbox)");
+      }
+    };
+
     window.exitDemoSandbox = function() {
       // Discard isolated demoState & demo flags ONLY — never clear saved live Principal/Master session keys
       clearDemoState();
@@ -16039,10 +16308,17 @@
         currentMadrasaId = preDemoMadrasaId;
         preDemoMadrasaId = null;
       }
+      if (preDemoCampusMode) {
+        campusMode = normalizeDemoStudyMode(preDemoCampusMode);
+        preDemoCampusMode = null;
+      }
       if (preDemoCustomTraitsSnapshot) {
         customTraits = JSON.parse(JSON.stringify(preDemoCustomTraitsSnapshot.customTraits || DEFAULT_TRAITS));
         removedDefaultTraits = JSON.parse(JSON.stringify(preDemoCustomTraitsSnapshot.removedDefaultTraits || []));
         preDemoCustomTraitsSnapshot = null;
+      }
+      if (typeof syncDemoStudyModeUI === "function") {
+        syncDemoStudyModeUI();
       }
 
       const bar = document.getElementById("demo-preview-switcher-bar");
@@ -17584,7 +17860,7 @@
                     isLatestAbsent
                       ? `<span class="tag tag-absent" style="font-size:0.68rem;">${t("Absent", "ആബ്സെന്റ്")}</span>`
                       : latestLog && latestLog.departureTime
-                      ? `<span class="tag tag-present" style="font-size:0.68rem;">${t("Left at", "ഇറങ്ങിയത്:")} ${latestLog.departureTime}</span>`
+                      ? ""
                       : `<span class="tag tag-late" style="font-size:0.68rem;">${t("Currently On Campus", "ഇപ്പോൾ ക്യാമ്പസിലുണ്ട്")}</span>`
                   }
                 </div>
@@ -19726,7 +20002,7 @@
       }).join("");
 
       const svgBarChart = `
-        <svg viewBox="0 0 320 160" width="100%" height="auto" style="display:block; width:100%; height:auto; max-height:none; overflow:visible;" aria-label="Weekly Memorization Pace">
+        <svg viewBox="0 0 320 160" width="100%" style="display:block; width:100%; height:auto; max-height:none; overflow:visible;" aria-label="Weekly Memorization Pace">
           <defs>
             <linearGradient id="emeraldBarGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#10b981" />
